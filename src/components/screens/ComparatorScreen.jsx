@@ -3,29 +3,38 @@ import { Scale, Check, Plus, X, Sparkles, TrendingUp, DollarSign, ShieldAlert, B
 import { STOCKS_DATA } from '../../data/marketData';
 import { useMarket } from '../../context/MarketContext';
 
-export default function ComparatorScreen({ setCurrentScreen }) {
+export default function ComparatorScreen({ setCurrentScreen, onOpenAddStock }) {
   const { stocks, selectTicker } = useMarket();
-  const [selectedKeys, setSelectedKeys] = useState(['NVDA', 'MSFT', 'IBE', 'ITX']);
-
   const allStocks = Object.keys(stocks);
 
+  const [selectedKeys, setSelectedKeys] = useState(() => {
+    return allStocks.slice(0, 4);
+  });
+
+  // Keep selected keys aligned with currently available stocks
+  const validKeys = selectedKeys.filter(k => !!stocks[k]);
+  const activeKeys = validKeys.length > 0 ? validKeys : allStocks.slice(0, 4);
+
   const toggleStock = (key) => {
-    if (selectedKeys.includes(key)) {
-      if (selectedKeys.length > 2) {
-        setSelectedKeys(selectedKeys.filter(k => k !== key));
+    if (activeKeys.includes(key)) {
+      if (activeKeys.length > 2) {
+        setSelectedKeys(activeKeys.filter(k => k !== key));
       }
     } else {
-      if (selectedKeys.length < 4) {
-        setSelectedKeys([...selectedKeys, key]);
+      if (activeKeys.length < 4) {
+        setSelectedKeys([...activeKeys, key]);
       }
     }
   };
 
   const applyPreset = (keys) => {
-    setSelectedKeys(keys);
+    const existing = keys.filter(k => !!stocks[k]);
+    if (existing.length >= 2) {
+      setSelectedKeys(existing);
+    }
   };
 
-  const comparedStocks = selectedKeys.map(k => stocks[k] || STOCKS_DATA[k] || stocks.NVDA);
+  const comparedStocks = activeKeys.map(k => stocks[k]).filter(Boolean);
 
   const comparisonRows = [
     { label: 'Puntuación Global ANSAMA', key: 'ansamaScore', format: (s) => `${s.ansamaScore ?? '-'} / 100`, isScore: true },
@@ -49,6 +58,29 @@ export default function ComparatorScreen({ setCurrentScreen }) {
     { label: 'Score Sentimiento (15%)', key: 'sentScore', format: (s) => `${s.scores?.sentiment ?? '-'} / 100` },
     { label: 'Control de Riesgo (10%)', key: 'riskScore', format: (s) => `${s.scores?.risk ?? '-'} / 100` },
   ];
+
+  if (allStocks.length < 2) {
+    return (
+      <div className="terminal-card p-12 text-center bg-gradient-to-b from-[#0b132b] via-[#091026] to-[#070b18] border border-blue-900/60 shadow-2xl space-y-4 my-8">
+        <div className="w-16 h-16 rounded-2xl bg-blue-600/20 text-cyan-400 mx-auto flex items-center justify-center border border-blue-500/30">
+          <Scale className="w-8 h-8" />
+        </div>
+        <div className="max-w-md mx-auto">
+          <h2 className="text-xl font-bold text-white font-mono">Comparador de Empresas Cara a Cara</h2>
+          <p className="text-xs text-slate-400 mt-1 leading-relaxed">
+            Para realizar una comparativa multifactorial (márgenes, PER, ROIC, solvencia y puntuación) se necesitan al menos 2 empresas cargadas en el terminal. Actualmente tienes {allStocks.length} activa(s).
+          </p>
+        </div>
+        <button
+          onClick={onOpenAddStock}
+          className="px-5 py-2.5 bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 text-white rounded-lg text-xs font-mono font-bold shadow-lg shadow-blue-900/50 inline-flex items-center gap-2 transition-all"
+        >
+          <Plus className="w-4 h-4 text-cyan-300" />
+          <span>Añadir Empresas a Comparar</span>
+        </button>
+      </div>
+    );
+  }
 
   return (
     <div className="space-y-6">
@@ -98,7 +130,7 @@ export default function ComparatorScreen({ setCurrentScreen }) {
         <div className="flex items-center gap-2 flex-wrap">
           <span className="text-xs text-slate-400 font-mono font-semibold">Seleccionar Activos (2 a 4):</span>
           {allStocks.map((key) => {
-            const isSelected = selectedKeys.includes(key);
+            const isSelected = activeKeys.includes(key);
             return (
               <button
                 key={key}
@@ -114,6 +146,13 @@ export default function ComparatorScreen({ setCurrentScreen }) {
               </button>
             );
           })}
+          <button
+            onClick={onOpenAddStock}
+            className="px-2.5 py-1.5 rounded-lg text-xs font-mono font-bold bg-blue-600/20 hover:bg-blue-600 text-cyan-300 hover:text-white border border-blue-500/40 flex items-center gap-1 transition-all"
+          >
+            <Plus className="w-3.5 h-3.5" />
+            <span>+ Añadir Más</span>
+          </button>
         </div>
 
         <span className="text-[11px] font-mono text-slate-400">

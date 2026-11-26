@@ -1,8 +1,24 @@
 import React, { useState, useEffect } from 'react';
-import { Search, Globe2, Clock, Lock, RefreshCw, ChevronDown, Activity, Wifi, Database, Menu, X } from 'lucide-react';
+import { 
+  Search, 
+  Globe2, 
+  Clock, 
+  Lock, 
+  RefreshCw, 
+  ChevronDown, 
+  Activity, 
+  Wifi, 
+  Database, 
+  Menu, 
+  X,
+  Plus,
+  Trash2,
+  RotateCcw,
+  Sparkles
+} from 'lucide-react';
 import { useMarket } from '../context/MarketContext';
 
-export default function Header({ onLockTerminal, onOpenSources, onToggleMobileMenu, isMobileMenuOpen }) {
+export default function Header({ onLockTerminal, onOpenSources, onOpenAddStock, onToggleMobileMenu, isMobileMenuOpen }) {
   const { 
     currentStock, 
     selectTicker, 
@@ -10,8 +26,14 @@ export default function Header({ onLockTerminal, onOpenSources, onToggleMobileMe
     refreshActiveStock, 
     lastSync, 
     isLiveMode,
-    searchTickers 
+    searchTickers,
+    isBlankMode,
+    clearAllStocks,
+    restoreDefaultStocks,
+    stocks
   } = useMarket();
+
+  const stockCount = Object.keys(stocks).length;
 
   const [searchQuery, setSearchQuery] = useState('');
   const [isDropdownOpen, setIsDropdownOpen] = useState(false);
@@ -138,8 +160,44 @@ export default function Header({ onLockTerminal, onOpenSources, onToggleMobileMe
           )}
         </div>
 
-        {/* Active stock badge */}
-        {currentStock && (
+        {/* Add Company & Blank/Demo Mode Controls */}
+        <div className="flex items-center gap-1.5 shrink-0">
+          <button
+            onClick={onOpenAddStock}
+            className="px-2.5 sm:px-3 py-1.5 bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 text-white rounded-lg text-xs font-mono font-bold shadow-md shadow-blue-900/40 flex items-center gap-1.5 shrink-0 transition-all"
+            title="Añadir una empresa para analizar con la IA"
+          >
+            <Plus className="w-3.5 h-3.5 text-cyan-300" />
+            <span className="hidden sm:inline">Añadir Empresa</span>
+          </button>
+
+          {isBlankMode || stockCount === 0 ? (
+            <button
+              onClick={restoreDefaultStocks}
+              className="px-2.5 py-1.5 bg-slate-900 hover:bg-slate-800 text-slate-300 hover:text-white border border-slate-700/80 rounded-lg text-xs font-mono flex items-center gap-1.5 shrink-0 transition-all"
+              title="Restaurar empresas de ejemplo y demostración"
+            >
+              <RotateCcw className="w-3.5 h-3.5 text-cyan-400" />
+              <span className="hidden md:inline text-[11px]">Cargar Ejemplos</span>
+            </button>
+          ) : (
+            <button
+              onClick={() => {
+                if (window.confirm('¿Deseas dejar el terminal en blanco para introducir únicamente tus propias empresas a analizar? Podrás restaurar los ejemplos en cualquier momento.')) {
+                  clearAllStocks();
+                }
+              }}
+              className="px-2.5 py-1.5 bg-slate-900 hover:bg-rose-950/40 text-slate-400 hover:text-rose-300 border border-slate-800 hover:border-rose-800/60 rounded-lg text-xs font-mono flex items-center gap-1.5 shrink-0 transition-all"
+              title="Dejar el terminal en blanco y analizar tus propias empresas"
+            >
+              <Trash2 className="w-3.5 h-3.5 text-rose-400" />
+              <span className="hidden md:inline text-[11px]">Dejar en Blanco</span>
+            </button>
+          )}
+        </div>
+
+        {/* Active stock badge or Blank Indicator */}
+        {currentStock ? (
           <div 
             className="hidden sm:flex items-center gap-2.5 px-3 py-1.5 bg-[#0b132b] border border-slate-800 rounded-lg shrink-0 whitespace-nowrap"
             title={`Última cotización oficial de cierre. ${currentStock._dataSource || ''}`}
@@ -159,6 +217,11 @@ export default function Header({ onLockTerminal, onOpenSources, onToggleMobileMe
             }`}>
               {currentStock.change >= 0 ? '+' : ''}{typeof currentStock.changePercent === 'number' ? currentStock.changePercent.toFixed(2) : currentStock.changePercent}%
             </span>
+          </div>
+        ) : (
+          <div className="hidden sm:flex items-center gap-1.5 px-3 py-1.5 bg-blue-950/40 border border-blue-900/60 rounded-lg text-xs font-mono text-cyan-300">
+            <span className="w-2 h-2 rounded-full bg-cyan-400 animate-pulse"></span>
+            <span>Terminal en Blanco ({stockCount} empresas)</span>
           </div>
         )}
       </div>

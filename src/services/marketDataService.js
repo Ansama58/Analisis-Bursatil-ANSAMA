@@ -6,7 +6,7 @@ import { apiConfig } from './apiConfig';
 import { fetchFinnhubQuote, fetchFinnhubProfile, fetchFinnhubMetrics, fetchFinnhubPriceTarget, fetchFinnhubRecommendations, fetchFinnhubCompanyNews, fetchFinnhubMarketNews } from './finnhubService';
 import { fetchTwelveDataQuote, fetchTwelveDataTimeSeries, fetchTwelveDataTechnicals, searchTwelveDataSymbols } from './twelveDataService';
 import { fetchSecFilings } from './secEdgarService';
-import { STOCKS_DATA as BASE_STOCKS, GLOBAL_INDICES as BASE_INDICES } from '../data/marketData';
+import { STOCKS_DATA as BASE_STOCKS, GLOBAL_INDICES as BASE_INDICES, POPULAR_STOCKS_CATALOG, createCustomStock } from '../data/marketData';
 
 const CACHE_PREFIX = 'ansama_cache_';
 
@@ -86,8 +86,8 @@ class MarketDataService {
       }
     }
 
-    // Baseline mock/preset data for this ticker
-    const baseStock = BASE_STOCKS[cleanSymbol] || BASE_STOCKS.NVDA;
+    // Baseline mock/preset data for this ticker (prioritize exact stock, catalog or dynamic custom generator)
+    const baseStock = BASE_STOCKS[cleanSymbol] || POPULAR_STOCKS_CATALOG[cleanSymbol] || createCustomStock({ symbol: cleanSymbol });
 
     // If in demo mode and no keys configured, return baseline with simulated real-time variance
     if (config.connectionMode === 'demo' && !config.twelveDataKey && !config.finnhubKey) {

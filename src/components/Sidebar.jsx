@@ -12,7 +12,8 @@ import {
   DownloadCloud,
   TrendingUp,
   Cpu,
-  X
+  X,
+  Plus
 } from 'lucide-react';
 
 export default function Sidebar({ currentScreen, setCurrentScreen, openModal, isOpenMobile, onCloseMobile }) {
@@ -64,6 +65,17 @@ export default function Sidebar({ currentScreen, setCurrentScreen, openModal, is
               <X className="w-5 h-5" />
             </button>
           )}
+        </div>
+
+        {/* Quick Add Company Button */}
+        <div className="px-3 pt-3">
+          <button
+            onClick={() => handleModalClick('add-stock')}
+            className="w-full py-2 px-3 bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 text-white rounded-lg text-xs font-mono font-bold shadow-md shadow-blue-900/40 flex items-center justify-center gap-2 transition-all"
+          >
+            <Plus className="w-3.5 h-3.5 text-cyan-300" />
+            <span>+ Añadir Empresa</span>
+          </button>
         </div>
 
         {/* Navigation list */}

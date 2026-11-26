@@ -21,12 +21,13 @@ import {
   Check,
   Calendar,
   Layers,
-  PlusCircle
+  PlusCircle,
+  Plus
 } from 'lucide-react';
 import { useMarket } from '../../context/MarketContext';
 import { HORIZONS } from '../../services/aiPredictiveModel';
 
-export default function AiReportScreen({ onOpenAiConfig }) {
+export default function AiReportScreen({ onOpenAiConfig, onOpenAddStock }) {
   const { 
     currentStock, 
     selectTicker, 
@@ -36,16 +37,40 @@ export default function AiReportScreen({ onOpenAiConfig }) {
     selectedHorizon,
     setSelectedHorizon,
     aiWeights,
-    recordRecommendation
+    recordRecommendation,
+    stocks
   } = useMarket();
 
   const [copied, setCopied] = useState(false);
   const [recordedSuccess, setRecordedSuccess] = useState(false);
   const stock = currentStock;
-  const deliberation = stock.agentsDeliberation;
-  const probabilities = stock.probabilities || {};
+  const deliberation = stock?.agentsDeliberation;
+  const probabilities = stock?.probabilities || {};
 
-  const quickTickers = ['NVDA', 'MSFT', 'IBE', 'ITX', 'AMZN', 'SAN', 'SAP'];
+  const availableTickers = Object.keys(stocks);
+
+  if (!stock) {
+    return (
+      <div className="terminal-card p-12 text-center bg-gradient-to-b from-[#0b132b] via-[#091026] to-[#070b18] border border-blue-900/60 shadow-2xl space-y-4 my-8">
+        <div className="w-16 h-16 rounded-2xl bg-blue-600/20 text-cyan-400 mx-auto flex items-center justify-center border border-blue-500/30">
+          <BrainCircuit className="w-8 h-8" />
+        </div>
+        <div className="max-w-md mx-auto">
+          <h2 className="text-xl font-bold text-white font-mono">No hay ninguna empresa para deliberar</h2>
+          <p className="text-xs text-slate-400 mt-1 leading-relaxed">
+            Para ver el debate de los 4 agentes (Técnico, Fundamental, Sentimiento y Riesgo) y la confrontación Bull vs. Bear, añade una empresa al terminal.
+          </p>
+        </div>
+        <button
+          onClick={onOpenAddStock}
+          className="px-5 py-2.5 bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 text-white rounded-lg text-xs font-mono font-bold shadow-lg shadow-blue-900/50 inline-flex items-center gap-2 transition-all"
+        >
+          <Plus className="w-4 h-4 text-cyan-300" />
+          <span>Añadir Empresa a Analizar</span>
+        </button>
+      </div>
+    );
+  }
 
   const handleCopyReport = () => {
     const reportText = `=== INFORME DE INVERSIÓN ANSAMA ANALYTICS ===
@@ -106,14 +131,14 @@ Horizonte: ${probabilities.horizon || selectedHorizon}
 
         {/* Quick ticker switcher */}
         <div className="flex flex-col items-start md:items-end gap-2 shrink-0">
-          <span className="text-xs text-slate-400 font-mono">SELECCIONAR ACTIVO:</span>
-          <div className="flex items-center gap-1.5 bg-slate-900/80 p-1.5 rounded-lg border border-slate-800">
-            {quickTickers.map((t) => (
+          <span className="text-xs text-slate-400 font-mono">SELECCIONAR ACTIVO ({availableTickers.length}):</span>
+          <div className="flex items-center gap-1.5 bg-slate-900/80 p-1.5 rounded-lg border border-slate-800 flex-wrap">
+            {availableTickers.slice(0, 8).map((t) => (
               <button
                 key={t}
                 onClick={() => selectTicker(t)}
                 className={`px-2.5 py-1 rounded text-xs font-mono font-bold transition-all ${
-                  (selectedTicker || 'NVDA').toUpperCase().startsWith(t)
+                  (selectedTicker || '').toUpperCase().startsWith(t)
                     ? 'bg-blue-600 text-white shadow-md shadow-blue-500/30'
                     : 'text-slate-400 hover:text-white'
                 }`}
@@ -121,6 +146,14 @@ Horizonte: ${probabilities.horizon || selectedHorizon}
                 {t}
               </button>
             ))}
+            <button
+              onClick={onOpenAddStock}
+              title="Añadir empresa a analizar"
+              className="px-2 py-1 rounded bg-blue-600/20 hover:bg-blue-600 text-cyan-300 hover:text-white border border-blue-500/40 text-xs font-mono font-bold flex items-center gap-1 transition-all"
+            >
+              <Plus className="w-3 h-3" />
+              <span>+</span>
+            </button>
           </div>
         </div>
       </div>

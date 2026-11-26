@@ -23,7 +23,7 @@ import {
 } from 'lucide-react';
 import { useMarket } from '../../context/MarketContext';
 
-export default function HistoryScreen({ setCurrentScreen }) {
+export default function HistoryScreen({ setCurrentScreen, onOpenAddStock }) {
   const { 
     recommendations, 
     historicalSummary, 
@@ -274,12 +274,28 @@ export default function HistoryScreen({ setCurrentScreen }) {
           {/* Record current active stock */}
           <button
             onClick={handleRecordActiveStock}
-            className="px-3.5 py-1.5 bg-emerald-950/60 hover:bg-emerald-900/80 text-emerald-300 border border-emerald-700/60 rounded-lg text-xs font-mono font-bold flex items-center gap-1.5 transition-all"
-            title={`Añadir recomendación actual de ${currentStock?.symbol} al registro auditable`}
+            disabled={!currentStock}
+            className={`px-3.5 py-1.5 rounded-lg text-xs font-mono font-bold flex items-center gap-1.5 transition-all ${
+              currentStock
+                ? 'bg-emerald-950/60 hover:bg-emerald-900/80 text-emerald-300 border border-emerald-700/60'
+                : 'bg-slate-800 text-slate-500 border border-slate-700 cursor-not-allowed opacity-50'
+            }`}
+            title={currentStock ? `Añadir recomendación actual de ${currentStock?.symbol} al registro auditable` : 'No hay empresa activa seleccionada'}
           >
             <PlusCircle className="w-3.5 h-3.5" />
-            <span>Registrar {currentStock?.symbol}</span>
+            <span>Registrar {currentStock ? currentStock.symbol : 'Empresa'}</span>
           </button>
+
+          {/* Add stock modal button if blank */}
+          {!currentStock && onOpenAddStock && (
+            <button
+              onClick={onOpenAddStock}
+              className="px-3 py-1.5 bg-blue-600 hover:bg-blue-500 text-white rounded-lg text-xs font-mono font-bold flex items-center gap-1.5 transition-colors shadow-sm"
+            >
+              <PlusCircle className="w-3.5 h-3.5" />
+              <span>+ Añadir Empresa</span>
+            </button>
+          )}
 
           {/* Export CSV */}
           <button

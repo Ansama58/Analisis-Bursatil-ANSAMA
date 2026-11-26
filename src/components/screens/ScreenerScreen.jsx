@@ -11,12 +11,13 @@ import {
   ArrowDownRight,
   Globe,
   SlidersHorizontal,
-  ChevronRight
+  ChevronRight,
+  PlusCircle
 } from 'lucide-react';
 import { SCREENER_PRESETS, SCREENER_STOCKS } from '../../data/screenerData';
 import { useMarket } from '../../context/MarketContext';
 
-export default function ScreenerScreen({ setCurrentScreen }) {
+export default function ScreenerScreen({ setCurrentScreen, onOpenAddStock }) {
   const { selectTicker } = useMarket();
   const [activePreset, setActivePreset] = useState('top_ansama');
   const [marketFilter, setMarketFilter] = useState('ALL'); // 'ALL', 'US', 'Europe'
@@ -52,36 +53,48 @@ export default function ScreenerScreen({ setCurrentScreen }) {
           </p>
         </div>
 
-        {/* Region Selector (USA, Europa, Ambos) - Page 8 of PDF */}
-        <div className="flex items-center gap-2">
-          <Globe className="w-4 h-4 text-slate-400" />
-          <span className="text-xs font-mono text-slate-400">Mercados:</span>
-          <div className="flex items-center bg-slate-900 border border-slate-700 p-0.5 rounded-lg text-xs font-mono">
-            <button
-              onClick={() => setMarketFilter('ALL')}
-              className={`px-3 py-1 rounded transition-colors ${
-                marketFilter === 'ALL' ? 'bg-blue-600 text-white font-bold' : 'text-slate-400 hover:text-white'
-              }`}
-            >
-              Ambos
-            </button>
-            <button
-              onClick={() => setMarketFilter('US')}
-              className={`px-3 py-1 rounded transition-colors ${
-                marketFilter === 'US' ? 'bg-blue-600 text-white font-bold' : 'text-slate-400 hover:text-white'
-              }`}
-            >
-              EE.UU.
-            </button>
-            <button
-              onClick={() => setMarketFilter('Europe')}
-              className={`px-3 py-1 rounded transition-colors ${
-                marketFilter === 'Europe' ? 'bg-blue-600 text-white font-bold' : 'text-slate-400 hover:text-white'
-              }`}
-            >
-              Europa
-            </button>
+        {/* Region Selector and Add Stock */}
+        <div className="flex flex-wrap items-center gap-3">
+          <div className="flex items-center gap-2">
+            <Globe className="w-4 h-4 text-slate-400" />
+            <span className="text-xs font-mono text-slate-400">Mercados:</span>
+            <div className="flex items-center bg-slate-900 border border-slate-700 p-0.5 rounded-lg text-xs font-mono">
+              <button
+                onClick={() => setMarketFilter('ALL')}
+                className={`px-3 py-1 rounded transition-colors ${
+                  marketFilter === 'ALL' ? 'bg-blue-600 text-white font-bold' : 'text-slate-400 hover:text-white'
+                }`}
+              >
+                Ambos
+              </button>
+              <button
+                onClick={() => setMarketFilter('US')}
+                className={`px-3 py-1 rounded transition-colors ${
+                  marketFilter === 'US' ? 'bg-blue-600 text-white font-bold' : 'text-slate-400 hover:text-white'
+                }`}
+              >
+                EE.UU.
+              </button>
+              <button
+                onClick={() => setMarketFilter('Europe')}
+                className={`px-3 py-1 rounded transition-colors ${
+                  marketFilter === 'Europe' ? 'bg-blue-600 text-white font-bold' : 'text-slate-400 hover:text-white'
+                }`}
+              >
+                Europa
+              </button>
+            </div>
           </div>
+
+          {onOpenAddStock && (
+            <button
+              onClick={onOpenAddStock}
+              className="px-3 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-mono text-xs font-bold flex items-center gap-1.5 shadow-sm transition-all"
+            >
+              <PlusCircle className="w-3.5 h-3.5" />
+              <span>+ Añadir Empresa</span>
+            </button>
+          )}
         </div>
       </div>
 

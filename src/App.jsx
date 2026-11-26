@@ -17,6 +17,7 @@ import AuthModal from './components/modals/AuthModal';
 import SourcesModal from './components/modals/SourcesModal';
 import BackupModal from './components/modals/BackupModal';
 import AiConfigModal from './components/modals/AiConfigModal';
+import AddStockModal from './components/modals/AddStockModal';
 
 import { MarketProvider } from './context/MarketContext';
 
@@ -47,6 +48,7 @@ export default function App() {
           <Header
             onLockTerminal={() => setIsLocked(true)}
             onOpenSources={() => setActiveModal('sources')}
+            onOpenAddStock={() => setActiveModal('add-stock')}
             onToggleMobileMenu={() => setIsMobileMenuOpen(prev => !prev)}
             isMobileMenuOpen={isMobileMenuOpen}
           />
@@ -61,42 +63,49 @@ export default function App() {
                 {currentScreen === 'dashboard' && (
                   <DashboardScreen
                     setCurrentScreen={setCurrentScreen}
+                    onOpenAddStock={() => setActiveModal('add-stock')}
                   />
                 )}
 
                 {currentScreen === 'analyzer' && (
                   <AnalyzerScreen
                     setCurrentScreen={setCurrentScreen}
+                    onOpenAddStock={() => setActiveModal('add-stock')}
                   />
                 )}
 
                 {currentScreen === 'ai-report' && (
                   <AiReportScreen
                     onOpenAiConfig={() => setActiveModal('aiconfig')}
+                    onOpenAddStock={() => setActiveModal('add-stock')}
                   />
                 )}
 
                 {currentScreen === 'watchlist' && (
                   <WatchlistScreen
                     setCurrentScreen={setCurrentScreen}
+                    onOpenAddStock={() => setActiveModal('add-stock')}
                   />
                 )}
 
                 {currentScreen === 'screener' && (
                   <ScreenerScreen
                     setCurrentScreen={setCurrentScreen}
+                    onOpenAddStock={() => setActiveModal('add-stock')}
                   />
                 )}
 
                 {currentScreen === 'comparator' && (
                   <ComparatorScreen
                     setCurrentScreen={setCurrentScreen}
+                    onOpenAddStock={() => setActiveModal('add-stock')}
                   />
                 )}
 
                 {currentScreen === 'history' && (
                   <HistoryScreen
                     setCurrentScreen={setCurrentScreen}
+                    onOpenAddStock={() => setActiveModal('add-stock')}
                   />
                 )}
               </ErrorBoundary>
@@ -179,6 +188,11 @@ export default function App() {
 
         <AiConfigModal
           isOpen={activeModal === 'aiconfig'}
+          onClose={() => setActiveModal(null)}
+        />
+
+        <AddStockModal
+          isOpen={activeModal === 'add-stock'}
           onClose={() => setActiveModal(null)}
         />
       </div>

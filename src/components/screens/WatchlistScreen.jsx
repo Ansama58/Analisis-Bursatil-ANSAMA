@@ -12,8 +12,15 @@ import {
 } from 'lucide-react';
 import { useMarket } from '../../context/MarketContext';
 
-export default function WatchlistScreen({ setCurrentScreen }) {
-  const { stocks, selectTicker } = useMarket();
+export default function WatchlistScreen({ setCurrentScreen, onOpenAddStock }) {
+  const { 
+    stocks, 
+    selectTicker, 
+    removeStock, 
+    clearAllStocks, 
+    restoreDefaultStocks, 
+    isBlankMode 
+  } = useMarket();
   const [sortBy, setSortBy] = useState('ansamaScore'); // 'ansamaScore', 'upside', 'price', 'name'
   const [filterMarket, setFilterMarket] = useState('ALL'); // 'ALL', 'US', 'Europe'
 
@@ -92,6 +99,39 @@ export default function WatchlistScreen({ setCurrentScreen }) {
               <option value="fundamental">Puntuación Fundamental</option>
               <option value="price">Precio de Cotización</option>
             </select>
+          </div>
+
+          {/* Action Buttons: Add Stock & Clear/Restore */}
+          <div className="flex items-center gap-2">
+            <button
+              onClick={onOpenAddStock}
+              className="px-3 py-1.5 bg-blue-600 hover:bg-blue-500 text-white rounded-lg text-xs font-mono font-bold shadow-md shadow-blue-900/40 flex items-center gap-1.5 transition-all"
+            >
+              <Plus className="w-3.5 h-3.5" />
+              <span>Añadir Empresa</span>
+            </button>
+
+            {stockList.length > 0 ? (
+              <button
+                onClick={() => {
+                  if (window.confirm('¿Deseas vaciar la lista de seguimiento para empezar de cero con tus propias empresas?')) {
+                    clearAllStocks();
+                  }
+                }}
+                className="px-2.5 py-1.5 bg-slate-900 hover:bg-rose-950/40 text-slate-400 hover:text-rose-400 border border-slate-800 hover:border-rose-800/60 rounded-lg text-xs font-mono flex items-center gap-1 transition-all"
+                title="Vaciar toda la lista"
+              >
+                <Trash2 className="w-3.5 h-3.5" />
+                <span className="hidden sm:inline">Vaciar</span>
+              </button>
+            ) : (
+              <button
+                onClick={restoreDefaultStocks}
+                className="px-2.5 py-1.5 bg-slate-900 hover:bg-slate-800 text-cyan-300 border border-slate-700 rounded-lg text-xs font-mono flex items-center gap-1 transition-all"
+              >
+                <span>Cargar Ejemplos</span>
+              </button>
+            )}
           </div>
         </div>
       </div>
@@ -186,18 +226,58 @@ export default function WatchlistScreen({ setCurrentScreen }) {
                   </td>
 
                   <td className="py-3.5 px-4 text-right" onClick={(e) => e.stopPropagation()}>
-                    <button
-                      onClick={() => {
-                        selectTicker(stock.symbol);
-                        setCurrentScreen('ai-report');
-                      }}
-                      className="px-2.5 py-1 rounded bg-blue-600/20 text-blue-400 hover:bg-blue-600 hover:text-white border border-blue-500/30 transition-all font-sans text-[11px] font-semibold"
-                    >
-                      Informe IA
-                    </button>
+                    <div className="flex items-center justify-end gap-1.5">
+                      <button
+                        onClick={() => {
+                          selectTicker(stock.symbol);
+                          setCurrentScreen('ai-report');
+                        }}
+                        className="px-2.5 py-1 rounded bg-blue-600/20 text-blue-400 hover:bg-blue-600 hover:text-white border border-blue-500/30 transition-all font-sans text-[11px] font-semibold"
+                      >
+                        Informe IA
+                      </button>
+                      <button
+                        onClick={() => {
+                          if (window.confirm(`¿Quitar ${stock.name} (${stock.symbol}) de la lista de seguimiento?`)) {
+                            removeStock(stock.symbol);
+                          }
+                        }}
+                        title="Eliminar de la lista"
+                        className="p-1 rounded text-slate-500 hover:text-rose-400 hover:bg-slate-800 transition-colors"
+                      >
+                        <Trash2 className="w-3.5 h-3.5" />
+                      </button>
+                    </div>
                   </td>
                 </tr>
               ))}
+              {sorted.length === 0 && (
+                <tr>
+                  <td colSpan="10" className="py-12 text-center text-slate-400">
+                    <div className="max-w-sm mx-auto space-y-3">
+                      <p className="text-sm font-mono text-slate-300 font-semibold">La lista de seguimiento está vacía</p>
+                      <p className="text-xs text-slate-500">
+                        Has vaciado los valores de prueba. Pulsa el botón para añadir cualquier empresa que desees monitorizar.
+                      </p>
+                      <div className="pt-2 flex items-center justify-center gap-2">
+                        <button
+                          onClick={onOpenAddStock}
+                          className="px-4 py-2 bg-blue-600 hover:bg-blue-500 text-white font-mono text-xs font-bold rounded-lg inline-flex items-center gap-1.5 shadow-md shadow-blue-900/40"
+                        >
+                          <Plus className="w-4 h-4" />
+                          <span>Añadir Empresa</span>
+                        </button>
+                        <button
+                          onClick={restoreDefaultStocks}
+                          className="px-3 py-2 bg-slate-800 hover:bg-slate-700 text-slate-300 font-mono text-xs rounded-lg inline-flex items-center gap-1.5"
+                        >
+                          <span>Cargar Ejemplos</span>
+                        </button>
+                      </div>
+                    </div>
+                  </td>
+                </tr>
+              )}
             </tbody>
           </table>
         </div>

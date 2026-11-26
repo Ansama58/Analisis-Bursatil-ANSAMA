@@ -13,11 +13,13 @@ import {
   Target,
   RefreshCw,
   Clock,
-  Database
+  Database,
+  Plus,
+  RotateCcw
 } from 'lucide-react';
 import { useMarket } from '../../context/MarketContext';
 
-export default function DashboardScreen({ setCurrentScreen }) {
+export default function DashboardScreen({ setCurrentScreen, onOpenAddStock }) {
   const { 
     stocks, 
     selectTicker, 
@@ -26,7 +28,8 @@ export default function DashboardScreen({ setCurrentScreen }) {
     isLiveMode, 
     lastSync, 
     refreshAll, 
-    isLoading 
+    isLoading,
+    restoreDefaultStocks 
   } = useMarket();
 
   const stockList = Object.values(stocks);
@@ -63,16 +66,51 @@ export default function DashboardScreen({ setCurrentScreen }) {
 
           <button
             onClick={() => {
-              selectTicker('NVDA');
-              setCurrentScreen('ai-report');
+              if (topStocks.length > 0) {
+                selectTicker(topStocks[0].symbol);
+                setCurrentScreen('ai-report');
+              } else if (onOpenAddStock) {
+                onOpenAddStock();
+              }
             }}
             className="px-4 py-2.5 bg-blue-600 hover:bg-blue-500 text-white text-xs font-semibold rounded-lg shadow-lg shadow-blue-600/30 flex items-center gap-2 transition-all"
           >
             <Sparkles className="w-4 h-4 text-cyan-300" />
-            <span>Ver Informe IA Destacado (NVDA)</span>
+            <span>{topStocks.length > 0 ? `Ver Informe IA Destacado (${topStocks[0].symbol})` : 'Añadir Empresa a Analizar'}</span>
           </button>
         </div>
       </div>
+
+      {/* Blank State Callout when user emptied all test data */}
+      {stockList.length === 0 && (
+        <div className="terminal-card p-8 text-center bg-gradient-to-b from-[#0b132b] via-[#091026] to-[#070b18] border border-blue-900/60 shadow-2xl space-y-4">
+          <div className="w-16 h-16 rounded-2xl bg-blue-600/20 text-cyan-400 mx-auto flex items-center justify-center border border-blue-500/30 shadow-lg shadow-blue-950/50">
+            <Plus className="w-8 h-8" />
+          </div>
+          <div className="max-w-md mx-auto">
+            <h2 className="text-lg font-bold text-white font-mono">Terminal en Blanco Listo para tus Análisis</h2>
+            <p className="text-xs text-slate-400 mt-1.5 leading-relaxed">
+              Has vaciado los datos de prueba. Ahora puedes incorporar tus propios valores (ej: Santander, BBVA, Repsol, Apple, Tesla, etc.) para que la IA elabore sus informes cuantitativos y debate multi-agente.
+            </p>
+          </div>
+          <div className="flex items-center justify-center gap-3 pt-2">
+            <button
+              onClick={onOpenAddStock}
+              className="px-5 py-2.5 bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 text-white rounded-lg text-xs font-mono font-bold shadow-lg shadow-blue-900/50 flex items-center gap-2 transition-all"
+            >
+              <Plus className="w-4 h-4 text-cyan-300" />
+              <span>Añadir Primera Empresa</span>
+            </button>
+            <button
+              onClick={restoreDefaultStocks}
+              className="px-4 py-2.5 bg-slate-900 hover:bg-slate-800 text-slate-300 hover:text-white border border-slate-700 rounded-lg text-xs font-mono font-semibold transition-all flex items-center gap-1.5"
+            >
+              <RotateCcw className="w-3.5 h-3.5 text-slate-400" />
+              <span>Cargar Valores de Ejemplo</span>
+            </button>
+          </div>
+        </div>
+      )}
 
       {/* Data Freshness & Outdated Data Notices (PDF Page 10 requirement) */}
       {freshnessAlerts && freshnessAlerts.length > 0 && (
@@ -96,7 +134,8 @@ export default function DashboardScreen({ setCurrentScreen }) {
       )}
 
       {/* Grid: Top Scores & Bottom Scores */}
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+      {stockList.length > 0 && (
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
         {/* Top ANSAMA Scores */}
         <div className="lg:col-span-2 terminal-card p-5">
           <div className="flex items-center justify-between mb-4">
@@ -231,6 +270,7 @@ export default function DashboardScreen({ setCurrentScreen }) {
           </div>
         </div>
       </div>
+      )}
 
       {/* Bottom Section: Latest AI Reports and Live Global Financial News Feed */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
