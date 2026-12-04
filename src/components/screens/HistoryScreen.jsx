@@ -19,9 +19,14 @@ import {
   Filter,
   Check,
   Zap,
-  BarChart2
+  BarChart2,
+  Trash2,
+  RotateCcw,
+  Printer,
+  HelpCircle
 } from 'lucide-react';
 import { useMarket } from '../../context/MarketContext';
+import { ColHint } from '../../context/GlossaryContext';
 
 export default function HistoryScreen({ setCurrentScreen, onOpenAddStock }) {
   const { 
@@ -31,7 +36,9 @@ export default function HistoryScreen({ setCurrentScreen, onOpenAddStock }) {
     currentStock, 
     recordRecommendation, 
     auditLiveRecommendations,
-    selectedHorizon 
+    selectedHorizon,
+    clearHistory,
+    restoreDefaultHistory
   } = useMarket();
 
   const [filterStatus, setFilterStatus] = useState('ALL'); // 'ALL', 'HIT', 'STOP', 'ACTIVE'
@@ -121,7 +128,9 @@ export default function HistoryScreen({ setCurrentScreen, onOpenAddStock }) {
         {/* Global Track Record KPIs */}
         <div className="flex items-center gap-5 shrink-0">
           <div className="text-right">
-            <div className="text-xs text-slate-400 font-mono">Tasa de Acierto Global:</div>
+            <div className="text-xs text-slate-400 font-mono">
+              <ColHint k="tasa_acierto">Tasa de Acierto Global:</ColHint>
+            </div>
             <div className="text-3xl font-black font-mono text-emerald-400">
               {historicalSummary.directionAccuracy}%
             </div>
@@ -131,7 +140,9 @@ export default function HistoryScreen({ setCurrentScreen, onOpenAddStock }) {
           </div>
           <div className="h-10 w-[1px] bg-slate-800 hidden sm:block"></div>
           <div className="text-right hidden sm:block">
-            <div className="text-xs text-slate-400 font-mono">Alfa Medio vs Índice:</div>
+            <div className="text-xs text-slate-400 font-mono">
+              <ColHint k="alfa_medio">Alfa Medio vs Índice:</ColHint>
+            </div>
             <div className="text-2xl font-black font-mono text-cyan-400">
               {historicalSummary.avgReturnVsBenchmark}
             </div>
@@ -144,7 +155,9 @@ export default function HistoryScreen({ setCurrentScreen, onOpenAddStock }) {
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
         {/* 1 Month */}
         <div className="terminal-card p-4 space-y-1 bg-slate-900/80 border border-slate-800">
-          <span className="text-[10px] font-mono text-slate-400 uppercase font-bold">Horizonte 1 Mes</span>
+          <span className="text-[10px] font-mono text-slate-400 uppercase font-bold">
+            <ColHint k="proyeccion_horizonte">Horizonte 1 Mes</ColHint>
+          </span>
           <div className="flex items-baseline justify-between">
             <span className="text-2xl font-black font-mono text-white">
               {historicalSummary.validatedHorizons.m1.accuracy}%
@@ -160,7 +173,9 @@ export default function HistoryScreen({ setCurrentScreen, onOpenAddStock }) {
 
         {/* 3 Months */}
         <div className="terminal-card p-4 space-y-1 bg-slate-900/80 border border-slate-800">
-          <span className="text-[10px] font-mono text-slate-400 uppercase font-bold">Horizonte 3 Meses</span>
+          <span className="text-[10px] font-mono text-slate-400 uppercase font-bold">
+            <ColHint k="proyeccion_horizonte">Horizonte 3 Meses</ColHint>
+          </span>
           <div className="flex items-baseline justify-between">
             <span className="text-2xl font-black font-mono text-white">
               {historicalSummary.validatedHorizons.m3.accuracy}%
@@ -176,7 +191,9 @@ export default function HistoryScreen({ setCurrentScreen, onOpenAddStock }) {
 
         {/* 6 Months */}
         <div className="terminal-card p-4 space-y-1 bg-slate-900/80 border border-slate-800">
-          <span className="text-[10px] font-mono text-slate-400 uppercase font-bold">Horizonte 6 Meses</span>
+          <span className="text-[10px] font-mono text-slate-400 uppercase font-bold">
+            <ColHint k="proyeccion_horizonte">Horizonte 6 Meses</ColHint>
+          </span>
           <div className="flex items-baseline justify-between">
             <span className="text-2xl font-black font-mono text-white">
               {historicalSummary.validatedHorizons.m6.accuracy}%
@@ -192,7 +209,9 @@ export default function HistoryScreen({ setCurrentScreen, onOpenAddStock }) {
 
         {/* 12 Months */}
         <div className="terminal-card p-4 space-y-1 bg-slate-900/80 border border-slate-800">
-          <span className="text-[10px] font-mono text-slate-400 uppercase font-bold">Horizonte 12 Meses</span>
+          <span className="text-[10px] font-mono text-slate-400 uppercase font-bold">
+            <ColHint k="proyeccion_horizonte">Horizonte 12 Meses</ColHint>
+          </span>
           <div className="flex items-baseline justify-between">
             <span className="text-2xl font-black font-mono text-white">
               {historicalSummary.validatedHorizons.m12.accuracy}%
@@ -208,7 +227,7 @@ export default function HistoryScreen({ setCurrentScreen, onOpenAddStock }) {
       </div>
 
       {/* Action Toolbar: Live Audit, Add Recommendation, Search & Export */}
-      <div className="terminal-card p-4 flex flex-wrap items-center justify-between gap-4 bg-[#0a1124] border border-slate-800">
+      <div className="no-print terminal-card p-4 flex flex-wrap items-center justify-between gap-4 bg-[#0a1124] border border-slate-800">
         <div className="flex flex-wrap items-center gap-3">
           {/* Status filters */}
           <div className="flex items-center bg-slate-900 border border-slate-700/80 p-0.5 rounded-lg font-mono text-xs">
@@ -304,9 +323,51 @@ export default function HistoryScreen({ setCurrentScreen, onOpenAddStock }) {
             title="Exportar archivo CSV con todo el Track Record"
           >
             <Download className="w-3.5 h-3.5" />
-            <span>Exportar CSV</span>
+            <span>CSV</span>
           </button>
+
+          {/* Print PDF */}
+          <button
+            onClick={() => window.print()}
+            className="px-3 py-1.5 bg-slate-800 hover:bg-slate-700 text-slate-200 rounded-lg text-xs font-mono flex items-center gap-1.5 transition-colors border border-slate-700"
+            title="Imprimir o guardar histórico de auditoría en PDF"
+          >
+            <Printer className="w-3.5 h-3.5 text-cyan-400" />
+            <span>PDF</span>
+          </button>
+
+          {/* Clear or Restore History */}
+          {recommendations.length > 0 ? (
+            <button
+              onClick={() => {
+                if (window.confirm('¿Deseas vaciar todos los registros del histórico de predicciones?')) {
+                  clearHistory();
+                  setSelectedRecord(null);
+                }
+              }}
+              className="px-3 py-1.5 bg-slate-900 hover:bg-rose-950/50 text-slate-400 hover:text-rose-300 border border-slate-800 hover:border-rose-800/60 rounded-lg text-xs font-mono flex items-center gap-1.5 transition-colors"
+              title="Vaciar todo el historial de predicciones"
+            >
+              <Trash2 className="w-3.5 h-3.5" />
+              <span>Vaciar Historial</span>
+            </button>
+          ) : (
+            <button
+              onClick={restoreDefaultHistory}
+              className="px-3 py-1.5 bg-slate-800 hover:bg-slate-700 text-cyan-300 border border-slate-700 rounded-lg text-xs font-mono flex items-center gap-1.5 transition-colors"
+              title="Restaurar registros de ejemplo en el histórico"
+            >
+              <RotateCcw className="w-3.5 h-3.5" />
+              <span>Cargar Ejemplos</span>
+            </button>
+          )}
         </div>
+      </div>
+
+      {/* Right-click tip */}
+      <div className="no-print flex items-center justify-end text-[10px] font-mono text-slate-400 gap-1.5 -mt-3">
+        <HelpCircle className="w-3 h-3 text-cyan-400" />
+        <span>Botón derecho sobre cualquier columna para ver su explicación.</span>
       </div>
 
       {recordAddedSuccess && (
@@ -320,22 +381,34 @@ export default function HistoryScreen({ setCurrentScreen, onOpenAddStock }) {
       <div className="terminal-card overflow-hidden">
         <div className="overflow-x-auto">
           <table className="w-full text-left text-xs font-mono">
-            <thead className="bg-[#070b18] text-slate-400 border-b border-slate-800 uppercase text-[10px] tracking-wider">
+            <thead className="bg-[#070b18] text-slate-400 border-b border-slate-800 uppercase text-[10px] tracking-wider select-none">
               <tr>
-                <th className="py-3 px-4">Ref. / Fecha</th>
-                <th className="py-3 px-4">Valor</th>
-                <th className="py-3 px-4 text-center">Score</th>
-                <th className="py-3 px-4">Recomendación</th>
-                <th className="py-3 px-4 text-right">Cotización Inicial</th>
-                <th className="py-3 px-4 text-right">Precio Actual</th>
-                <th className="py-3 px-4 text-right">Objetivo / Stop</th>
-                <th className="py-3 px-4 text-center">Acierto Dir.</th>
-                <th className="py-3 px-4 text-right">Retorno Real</th>
-                <th className="py-3 px-4 text-right">Alfa vs Índice</th>
-                <th className="py-3 px-4 text-center">Estado Auditoría</th>
+                <th className="py-3 px-4"><ColHint k="ref_fecha">Ref. / Fecha</ColHint></th>
+                <th className="py-3 px-4"><ColHint k="valor_hist">Valor</ColHint></th>
+                <th className="py-3 px-4 text-center"><ColHint k="score_hist">Score</ColHint></th>
+                <th className="py-3 px-4"><ColHint k="recomendacion_hist">Recomendación</ColHint></th>
+                <th className="py-3 px-4 text-right"><ColHint k="precio_inicial">Cotización Inicial</ColHint></th>
+                <th className="py-3 px-4 text-right"><ColHint k="precio_actual_hist">Precio Actual</ColHint></th>
+                <th className="py-3 px-4 text-right"><ColHint k="objetivo_stop">Objetivo / Stop</ColHint></th>
+                <th className="py-3 px-4 text-center"><ColHint k="acierto_dir">Acierto Dir.</ColHint></th>
+                <th className="py-3 px-4 text-right"><ColHint k="retorno_real">Retorno Real</ColHint></th>
+                <th className="py-3 px-4 text-right"><ColHint k="alfa_indice">Alfa vs Índice</ColHint></th>
+                <th className="py-3 px-4 text-center"><ColHint k="estado_auditoria">Estado Auditoría</ColHint></th>
               </tr>
             </thead>
             <tbody className="divide-y divide-slate-800/80 bg-[#0a0f22]">
+              {filtered.length === 0 && (
+                <tr>
+                  <td colSpan="11" className="py-12 text-center text-slate-400 font-sans">
+                    <div className="max-w-md mx-auto space-y-2">
+                      <p className="text-sm font-mono font-bold text-slate-200">El histórico de auditoría está vacío</p>
+                      <p className="text-xs text-slate-500">
+                        No hay recomendaciones registradas. Cuando añadas una empresa y pulses "Registrar en Track Record" (o "Registrar Empresa" arriba), aparecerá aquí para su seguimiento real.
+                      </p>
+                    </div>
+                  </td>
+                </tr>
+              )}
               {filtered.map((rec) => (
                 <tr 
                   key={rec.id} 

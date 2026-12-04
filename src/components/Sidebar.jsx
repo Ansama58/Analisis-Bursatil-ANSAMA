@@ -164,13 +164,13 @@ export default function Sidebar({ currentScreen, setCurrentScreen, openModal, is
   return (
     <>
       {/* Desktop Persistent Sidebar (Unchanged on Desktop) */}
-      <aside className="hidden md:flex w-64 bg-[#090f20] border-r border-slate-800 flex-col justify-between shrink-0 select-none z-30 h-full">
+      <aside className="no-print hidden md:flex w-64 bg-[#090f20] border-r border-slate-800 flex-col justify-between shrink-0 select-none z-30 h-full">
         {sidebarContent}
       </aside>
 
       {/* Mobile Slide-in Drawer with Backdrop */}
       {isOpenMobile && (
-        <div className="fixed inset-0 z-50 md:hidden flex">
+        <div className="no-print fixed inset-0 z-50 md:hidden flex">
           {/* Backdrop */}
           <div 
             onClick={onCloseMobile}

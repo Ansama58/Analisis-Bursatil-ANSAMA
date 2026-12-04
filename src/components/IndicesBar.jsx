@@ -6,7 +6,7 @@ export default function IndicesBar() {
   const { indices, isLiveMode, lastSync } = useMarket();
 
   return (
-    <div className="h-10 bg-[#070b18] border-b border-slate-800/80 px-6 flex items-center justify-between overflow-x-auto no-scrollbar gap-6 shrink-0 text-xs">
+    <div className="no-print h-10 bg-[#070b18] border-b border-slate-800/80 px-6 flex items-center justify-between overflow-x-auto no-scrollbar gap-6 shrink-0 text-xs">
       <div className="flex items-center gap-6 shrink-0">
         <div className="text-[10px] font-mono font-bold uppercase tracking-wider text-slate-400 flex items-center gap-1.5 shrink-0">
           <span className={`w-1.5 h-1.5 rounded-full ${isLiveMode ? 'bg-emerald-500 animate-ping' : 'bg-cyan-500'}`}></span>

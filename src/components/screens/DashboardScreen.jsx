@@ -15,9 +15,11 @@ import {
   Clock,
   Database,
   Plus,
-  RotateCcw
+  RotateCcw,
+  Printer
 } from 'lucide-react';
 import { useMarket } from '../../context/MarketContext';
+import { ColHint } from '../../context/GlossaryContext';
 
 export default function DashboardScreen({ setCurrentScreen, onOpenAddStock }) {
   const { 
@@ -53,7 +55,16 @@ export default function DashboardScreen({ setCurrentScreen, onOpenAddStock }) {
           </p>
         </div>
 
-        <div className="flex items-center gap-3">
+        <div className="no-print flex flex-wrap items-center gap-2.5">
+          <button
+            onClick={() => window.print()}
+            className="px-3.5 py-2.5 bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 text-xs font-mono font-semibold rounded-lg flex items-center gap-2 transition-all"
+            title="Imprimir o guardar resumen del terminal en PDF"
+          >
+            <Printer className="w-3.5 h-3.5 text-cyan-400" />
+            <span>Imprimir / PDF</span>
+          </button>
+
           <button
             onClick={refreshAll}
             disabled={isLoading}
@@ -184,10 +195,12 @@ export default function DashboardScreen({ setCurrentScreen, onOpenAddStock }) {
                   </div>
 
                   <div className="text-right">
-                    <div className="flex items-center justify-end gap-1">
-                      <span className="font-mono text-xl font-black text-emerald-400">
-                        {stock.ansamaScore}
-                      </span>
+                    <div className="flex items-center justify-end gap-1" onContextMenu={(e) => e.stopPropagation()}>
+                      <ColHint k="score_ansama">
+                        <span className="font-mono text-xl font-black text-emerald-400">
+                          {stock.ansamaScore}
+                        </span>
+                      </ColHint>
                       <span className="text-[10px] text-slate-500 font-mono">/100</span>
                     </div>
                     <span className="text-[10px] font-bold px-1.5 py-0.5 rounded bg-emerald-950/80 text-emerald-300 border border-emerald-800/60 inline-block mt-0.5">
@@ -203,8 +216,8 @@ export default function DashboardScreen({ setCurrentScreen, onOpenAddStock }) {
                       {stock.change >= 0 ? '+' : ''}{typeof stock.changePercent === 'number' ? stock.changePercent.toFixed(2) : stock.changePercent}%
                     </span>
                   </div>
-                  <div className="text-slate-400 text-[11px] flex items-center gap-1">
-                    <span>Upside:</span>
+                  <div className="text-slate-400 text-[11px] flex items-center gap-1" onClick={(e) => e.stopPropagation()}>
+                    <ColHint k="potencial"><span>Upside:</span></ColHint>
                     <strong className="text-emerald-400">+{stock.probabilities?.targetReturnPotential}%</strong>
                   </div>
                 </div>
@@ -242,8 +255,8 @@ export default function DashboardScreen({ setCurrentScreen, onOpenAddStock }) {
                         <span>{stock.symbol}</span>
                         <span className="text-[10px] text-slate-400 font-normal">({stock.name})</span>
                       </div>
-                      <div className="text-[11px] text-rose-400 font-mono mt-0.5">
-                        Alerta: Deuda elevada y compresión de múltiplos
+                      <div className="text-[11px] text-rose-400 font-mono mt-0.5 line-clamp-1">
+                        {stock.reducingFactors?.[0] || `Riesgo: ${stock.scores?.risk ?? 75}/100 (${stock.bias})`}
                       </div>
                     </div>
                     <div className="text-right">
@@ -258,16 +271,18 @@ export default function DashboardScreen({ setCurrentScreen, onOpenAddStock }) {
             </div>
           </div>
 
-          {/* Quick Opportunity Alerts Callout */}
-          <div className="mt-4 p-3.5 rounded-xl bg-blue-950/40 border border-blue-900/40">
-            <div className="flex items-center gap-2 text-blue-300 font-bold text-xs mb-1">
-              <Bell className="w-3.5 h-3.5 text-cyan-400" />
-              <span>Oportunidad Detectada en Tiempo Real</span>
+          {/* Quick Opportunity Alerts Callout (Dynamic top stock) */}
+          {topStocks.length > 0 && (
+            <div className="mt-4 p-3.5 rounded-xl bg-blue-950/40 border border-blue-900/40">
+              <div className="flex items-center gap-2 text-blue-300 font-bold text-xs mb-1">
+                <Bell className="w-3.5 h-3.5 text-cyan-400" />
+                <span>Oportunidad Detectada en Tiempo Real</span>
+              </div>
+              <p className="text-[11px] text-slate-300 leading-relaxed">
+                <strong>{topStocks[0].symbol}</strong> lidera tus activos con Score {topStocks[0].ansamaScore}/100 ({topStocks[0].bias}) y objetivo de {topStocks[0].targets?.targetPrice} {topStocks[0].currency} (+{topStocks[0].probabilities?.targetReturnPotential}%).
+              </p>
             </div>
-            <p className="text-[11px] text-slate-300 leading-relaxed">
-              <strong>NVDA</strong> ha rebotado en soporte de 180,20$ con incremento de volumen (+18%) y confirmación de cruce MACD.
-            </p>
-          </div>
+          )}
         </div>
       </div>
       )}
@@ -306,16 +321,18 @@ export default function DashboardScreen({ setCurrentScreen, onOpenAddStock }) {
                   <div>
                     <div className="text-xs font-semibold text-white">{stock.name}</div>
                     <div className="text-[11px] text-slate-400 font-mono">
-                      Probabilidad + retorno: <span className="text-emerald-400 font-bold">{stock.probabilities?.positiveReturn}%</span>
+                      <ColHint k="prob_retorno_pos">Probabilidad + retorno</ColHint>: <span className="text-emerald-400 font-bold">{stock.probabilities?.positiveReturn}%</span>
                     </div>
                   </div>
                 </div>
 
                 <div className="flex items-center gap-3">
                   <span className="text-xs font-mono font-bold text-white">{stock.price} {stock.currency}</span>
-                  <span className="text-[11px] font-mono px-2 py-0.5 rounded bg-blue-950 text-blue-300 border border-blue-800">
-                    Score {stock.ansamaScore}
-                  </span>
+                  <ColHint k="score_ansama">
+                    <span className="text-[11px] font-mono px-2 py-0.5 rounded bg-blue-950 text-blue-300 border border-blue-800">
+                      Score {stock.ansamaScore}
+                    </span>
+                  </ColHint>
                 </div>
               </div>
             ))}

@@ -50,3 +50,130 @@ body {
 .glow-green {
   box-shadow: 0 0 20px -5px rgba(16, 185, 129, 0.25);
 }
+
+/* Print-only banner hidden on screen */
+.print-only {
+  display: none;
+}
+
+/* Print & Save as PDF Stylesheet */
+@media print {
+  @page {
+    size: A4 landscape;
+    margin: 10mm;
+  }
+
+  :root {
+    color-scheme: light !important;
+  }
+
+  html,
+  body,
+  #root {
+    height: auto !important;
+    width: auto !important;
+    overflow: visible !important;
+    background: #ffffff !important;
+    color: #0f172a !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .print-only {
+    display: block !important;
+  }
+
+  .print-root,
+  .print-main,
+  .print-scroll {
+    display: block !important;
+    height: auto !important;
+    width: 100% !important;
+    max-width: none !important;
+    overflow: visible !important;
+    background: #ffffff !important;
+    color: #0f172a !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+
+  .terminal-card,
+  [class*="bg-[#0"],
+  [class*="bg-slate-9"],
+  [class*="bg-blue-950"],
+  [class*="bg-emerald-950"],
+  [class*="bg-rose-950"],
+  [class*="bg-amber-950"],
+  [class*="bg-cyan-950"] {
+    background: #ffffff !important;
+    background-image: none !important;
+    border: 1px solid #cbd5e1 !important;
+    box-shadow: none !important;
+    color: #0f172a !important;
+    break-inside: avoid;
+  }
+
+  h1, h2, h3, h4, strong, b,
+  .text-white,
+  .text-slate-100,
+  .text-slate-200,
+  .text-slate-300 {
+    color: #0f172a !important;
+  }
+
+  .text-slate-400,
+  .text-slate-500 {
+    color: #475569 !important;
+  }
+
+  .text-emerald-400,
+  .text-emerald-300 {
+    color: #047857 !important;
+  }
+
+  .text-rose-400,
+  .text-rose-300 {
+    color: #be123c !important;
+  }
+
+  .text-cyan-400,
+  .text-cyan-300,
+  .text-blue-400,
+  .text-blue-300 {
+    color: #1d4ed8 !important;
+  }
+
+  .text-amber-400,
+  .text-amber-300 {
+    color: #b45309 !important;
+  }
+
+  table {
+    width: 100% !important;
+    border-collapse: collapse !important;
+    font-size: 9.5px !important;
+  }
+
+  thead {
+    display: table-header-group;
+  }
+
+  tr {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  th,
+  td {
+    border-bottom: 1px solid #e2e8f0 !important;
+    padding: 5px 6px !important;
+    color: #0f172a !important;
+  }
+
+  th {
+    background: #f1f5f9 !important;
+    font-weight: 700 !important;
+  }
+}

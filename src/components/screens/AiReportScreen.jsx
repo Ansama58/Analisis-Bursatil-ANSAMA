@@ -22,10 +22,12 @@ import {
   Calendar,
   Layers,
   PlusCircle,
-  Plus
+  Plus,
+  Printer
 } from 'lucide-react';
 import { useMarket } from '../../context/MarketContext';
 import { HORIZONS } from '../../services/aiPredictiveModel';
+import { ColHint } from '../../context/GlossaryContext';
 
 export default function AiReportScreen({ onOpenAiConfig, onOpenAddStock }) {
   const { 
@@ -130,7 +132,7 @@ Horizonte: ${probabilities.horizon || selectedHorizon}
         </div>
 
         {/* Quick ticker switcher */}
-        <div className="flex flex-col items-start md:items-end gap-2 shrink-0">
+        <div className="no-print flex flex-col items-start md:items-end gap-2 shrink-0">
           <span className="text-xs text-slate-400 font-mono">SELECCIONAR ACTIVO ({availableTickers.length}):</span>
           <div className="flex items-center gap-1.5 bg-slate-900/80 p-1.5 rounded-lg border border-slate-800 flex-wrap">
             {availableTickers.slice(0, 8).map((t) => (
@@ -183,8 +185,8 @@ Horizonte: ${probabilities.horizon || selectedHorizon}
           </div>
         </div>
 
-        {/* Action Buttons: Run Deliberation, Config Weights & Copy */}
-        <div className="flex items-center gap-2.5">
+        {/* Action Buttons: Run Deliberation, Config Weights, Copy & Print PDF */}
+        <div className="no-print flex flex-wrap items-center gap-2.5">
           <button
             onClick={onOpenAiConfig}
             className="px-3 py-1.5 bg-slate-900 hover:bg-slate-800 text-slate-300 hover:text-white border border-slate-700/80 rounded-lg flex items-center gap-1.5 transition-colors text-xs"
@@ -211,6 +213,15 @@ Horizonte: ${probabilities.horizon || selectedHorizon}
             {copied ? <Check className="w-3.5 h-3.5 text-emerald-400" /> : <Copy className="w-3.5 h-3.5 text-slate-400" />}
             <span>{copied ? 'Copiado' : 'Copiar Informe'}</span>
           </button>
+
+          <button
+            onClick={() => window.print()}
+            className="px-3 py-1.5 bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 rounded-lg flex items-center gap-1.5 transition-colors text-xs"
+            title="Imprimir o guardar este Informe IA en PDF"
+          >
+            <Printer className="w-3.5 h-3.5 text-cyan-400" />
+            <span>Imprimir / PDF</span>
+          </button>
         </div>
       </div>
 
@@ -221,7 +232,7 @@ Horizonte: ${probabilities.horizon || selectedHorizon}
           <div>
             <div className="flex items-center justify-between pb-3 border-b border-slate-800">
               <span className="text-xs font-mono font-bold tracking-wider text-slate-400 uppercase">
-                Puntuación Cuantitativa ANSAMA
+                <ColHint k="score_ansama">Puntuación Cuantitativa ANSAMA</ColHint>
               </span>
               <span className={`px-3 py-1 rounded text-xs font-bold font-mono border flex items-center gap-1.5 ${
                 stock.ansamaScore >= 75
@@ -244,7 +255,7 @@ Horizonte: ${probabilities.horizon || selectedHorizon}
                 <span className="text-xl font-mono text-slate-500 font-semibold">/100</span>
               </div>
               <div className="text-xs font-medium text-slate-400 mt-1">
-                Nivel de Confianza: <strong className="text-cyan-300 font-mono">{probabilities.confidence || 'Alta (89%)'}</strong>
+                <ColHint k="nivel_confianza">Nivel de Confianza</ColHint>: <strong className="text-cyan-300 font-mono">{probabilities.confidence || 'Alta (89%)'}</strong>
               </div>
             </div>
 
@@ -252,7 +263,7 @@ Horizonte: ${probabilities.horizon || selectedHorizon}
             <div className="space-y-2.5 font-mono text-xs">
               <div>
                 <div className="flex justify-between text-[11px] mb-1">
-                  <span className="text-slate-300">Técnico ({aiWeights.technical}%)</span>
+                  <span className="text-slate-300"><ColHint k="tecnico_score">Técnico ({aiWeights.technical}%)</ColHint></span>
                   <span className="text-white font-bold">{stock.scores?.technical}/100</span>
                 </div>
                 <div className="w-full h-2 bg-slate-800 rounded-full overflow-hidden">
@@ -262,7 +273,7 @@ Horizonte: ${probabilities.horizon || selectedHorizon}
 
               <div>
                 <div className="flex justify-between text-[11px] mb-1">
-                  <span className="text-slate-300">Fundamental ({aiWeights.fundamental}%)</span>
+                  <span className="text-slate-300"><ColHint k="fundamental_score">Fundamental ({aiWeights.fundamental}%)</ColHint></span>
                   <span className="text-white font-bold">{stock.scores?.fundamental}/100</span>
                 </div>
                 <div className="w-full h-2 bg-slate-800 rounded-full overflow-hidden">
@@ -272,7 +283,7 @@ Horizonte: ${probabilities.horizon || selectedHorizon}
 
               <div>
                 <div className="flex justify-between text-[11px] mb-1">
-                  <span className="text-slate-300">Sentimiento & Noticias ({aiWeights.sentiment}%)</span>
+                  <span className="text-slate-300"><ColHint k="sentimiento_score">Sentimiento & Noticias ({aiWeights.sentiment}%)</ColHint></span>
                   <span className="text-white font-bold">{stock.scores?.sentiment}/100</span>
                 </div>
                 <div className="w-full h-2 bg-slate-800 rounded-full overflow-hidden">
@@ -282,7 +293,7 @@ Horizonte: ${probabilities.horizon || selectedHorizon}
 
               <div>
                 <div className="flex justify-between text-[11px] mb-1">
-                  <span className="text-slate-300">Valoración & Potencial ({aiWeights.valuation}%)</span>
+                  <span className="text-slate-300"><ColHint k="valoracion_score">Valoración & Potencial ({aiWeights.valuation}%)</ColHint></span>
                   <span className="text-white font-bold">{stock.scores?.valuation}/100</span>
                 </div>
                 <div className="w-full h-2 bg-slate-800 rounded-full overflow-hidden">
@@ -292,7 +303,7 @@ Horizonte: ${probabilities.horizon || selectedHorizon}
 
               <div>
                 <div className="flex justify-between text-[11px] mb-1">
-                  <span className="text-slate-300">Tendencia & Consenso ({aiWeights.trend}%)</span>
+                  <span className="text-slate-300"><ColHint k="tendencia_score">Tendencia & Consenso ({aiWeights.trend}%)</ColHint></span>
                   <span className="text-white font-bold">{stock.scores?.trend || 75}/100</span>
                 </div>
                 <div className="w-full h-2 bg-slate-800 rounded-full overflow-hidden">
@@ -302,7 +313,7 @@ Horizonte: ${probabilities.horizon || selectedHorizon}
 
               <div>
                 <div className="flex justify-between text-[11px] mb-1">
-                  <span className="text-slate-300">Riesgo & Solvencia ({aiWeights.risk}%)</span>
+                  <span className="text-slate-300"><ColHint k="riesgo_score">Riesgo & Solvencia ({aiWeights.risk}%)</ColHint></span>
                   <span className="text-white font-bold">{stock.scores?.risk}/100</span>
                 </div>
                 <div className="w-full h-2 bg-slate-800 rounded-full overflow-hidden">
@@ -341,13 +352,15 @@ Horizonte: ${probabilities.horizon || selectedHorizon}
               {/* Outperform Index */}
               <div className="p-4 rounded-xl bg-slate-900 border border-slate-800/80">
                 <span className="text-xs text-slate-400 font-medium block">
-                  Probabilidad de superar al índice ({probabilities.horizon || selectedHorizon})
+                  <ColHint k="prob_superar_indice">Probabilidad de superar al índice ({probabilities.horizon || selectedHorizon})</ColHint>
                 </span>
                 <div className="flex items-baseline gap-2 mt-1.5">
                   <span className="text-4xl font-black font-mono text-emerald-400">
                     {probabilities.outperform3M}%
                   </span>
-                  <span className="text-xs font-mono text-emerald-400 font-bold">ALTA</span>
+                  <span className="text-xs font-mono text-emerald-400 font-bold">
+                    {probabilities.outperform3M >= 60 ? 'ALTA' : probabilities.outperform3M >= 45 ? 'MODERADA' : 'BAJA'}
+                  </span>
                 </div>
                 <div className="w-full h-1.5 bg-slate-800 rounded-full mt-2.5 overflow-hidden">
                   <div className="h-full bg-emerald-500 rounded-full" style={{ width: `${probabilities.outperform3M}%` }}></div>
@@ -357,13 +370,15 @@ Horizonte: ${probabilities.horizon || selectedHorizon}
               {/* Positive Return */}
               <div className="p-4 rounded-xl bg-slate-900 border border-slate-800/80">
                 <span className="text-xs text-slate-400 font-medium block">
-                  Probabilidad de rentabilidad positiva
+                  <ColHint k="prob_retorno_pos">Probabilidad de rentabilidad positiva</ColHint>
                 </span>
                 <div className="flex items-baseline gap-2 mt-1.5">
                   <span className="text-4xl font-black font-mono text-emerald-400">
                     {probabilities.positiveReturn}%
                   </span>
-                  <span className="text-xs font-mono text-emerald-400 font-bold">FAVORABLE</span>
+                  <span className="text-xs font-mono text-emerald-400 font-bold">
+                    {probabilities.positiveReturn >= 65 ? 'FAVORABLE' : 'NEUTRAL'}
+                  </span>
                 </div>
                 <div className="w-full h-1.5 bg-slate-800 rounded-full mt-2.5 overflow-hidden">
                   <div className="h-full bg-emerald-500 rounded-full" style={{ width: `${probabilities.positiveReturn}%` }}></div>
@@ -373,13 +388,15 @@ Horizonte: ${probabilities.horizon || selectedHorizon}
               {/* Downside Risk */}
               <div className="p-4 rounded-xl bg-slate-900 border border-slate-800/80">
                 <span className="text-xs text-slate-400 font-medium block">
-                  Riesgo de caída estimada (Drawdown máx 95%)
+                  <ColHint k="drawdown_riesgo">Riesgo de caída estimada (Drawdown máx 95%)</ColHint>
                 </span>
                 <div className="flex items-baseline gap-2 mt-1.5">
                   <span className="text-3xl font-black font-mono text-rose-400">
                     {probabilities.downsideRisk}%
                   </span>
-                  <span className="text-xs font-mono text-slate-400 font-semibold">Acotado</span>
+                  <span className="text-xs font-mono text-slate-400 font-semibold">
+                    {probabilities.downsideRisk <= 15 ? 'Acotado' : 'Moderado/Alto'}
+                  </span>
                 </div>
                 <div className="w-full h-1.5 bg-slate-800 rounded-full mt-2.5 overflow-hidden">
                   <div className="h-full bg-rose-500 rounded-full" style={{ width: `${probabilities.downsideRisk}%` }}></div>
@@ -389,11 +406,11 @@ Horizonte: ${probabilities.horizon || selectedHorizon}
               {/* Risk / Reward ratio */}
               <div className="p-4 rounded-xl bg-slate-900 border border-slate-800/80">
                 <span className="text-xs text-slate-400 font-medium block">
-                  Ratio Beneficio / Pérdida Potencial
+                  <ColHint k="ratio_beneficio_riesgo">Ratio Beneficio / Pérdida Potencial</ColHint>
                 </span>
                 <div className="flex items-baseline gap-2 mt-1.5">
                   <span className="text-3xl font-black font-mono text-cyan-400">
-                    {probabilities.riskRewardRatio || '3.2 : 1'}
+                    {probabilities.riskRewardRatio || '2.0 : 1'}
                   </span>
                   <span className="text-xs font-mono text-cyan-300 font-semibold">Asimétrico</span>
                 </div>
@@ -407,10 +424,10 @@ Horizonte: ${probabilities.horizon || selectedHorizon}
             {probabilities.allHorizons && (
               <div className="mt-4 p-3 bg-slate-900/60 rounded-xl border border-slate-800/80">
                 <div className="text-[11px] font-mono font-bold text-slate-300 mb-2 flex items-center justify-between">
-                  <span>PROYECCIÓN MULTI-HORIZONTE:</span>
-                  <span className="text-slate-500 font-normal">Superar Índice | Rentabilidad + | Upside</span>
+                  <ColHint k="proyeccion_horizonte">PROYECCIÓN MULTI-HORIZONTE:</ColHint>
+                  <span className="text-slate-500 font-normal">Superar Índice | Upside | Obj.</span>
                 </div>
-                <div className="grid grid-cols-4 gap-2 text-center font-mono text-xs">
+                <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 text-center font-mono text-xs">
                   {Object.keys(probabilities.allHorizons).map((hk) => {
                     const hData = probabilities.allHorizons[hk];
                     const isCurrent = selectedHorizon === hk;
@@ -420,13 +437,16 @@ Horizonte: ${probabilities.horizon || selectedHorizon}
                         onClick={() => setSelectedHorizon(hk)}
                         className={`p-2 rounded-lg border cursor-pointer transition-all ${
                           isCurrent 
-                            ? 'bg-blue-950/80 border-blue-500 text-white' 
+                            ? 'bg-blue-950/80 border-blue-500 text-white shadow-md shadow-blue-900/40' 
                             : 'bg-slate-950/40 border-slate-800 text-slate-400 hover:border-slate-700'
                         }`}
                       >
                         <div className="text-[10px] font-bold">{HORIZONS[hk].label}</div>
                         <div className="text-emerald-400 font-black mt-0.5">{hData.outperform}%</div>
-                        <div className="text-[10px] text-slate-400">+{hData.upside}%</div>
+                        <div className="text-[10px] text-cyan-300 font-bold">+{hData.upside}%</div>
+                        {hData.targetPrice && (
+                          <div className="text-[10px] text-slate-300 mt-0.5">{hData.targetPrice} {stock.currency}</div>
+                        )}
                       </div>
                     );
                   })}
@@ -436,8 +456,11 @@ Horizonte: ${probabilities.horizon || selectedHorizon}
           </div>
 
           <div className="mt-4 p-3 bg-blue-950/30 border border-blue-800/40 rounded-lg text-xs text-blue-300 flex items-center justify-between">
-            <span>Objetivo cuantitativo activo para {probabilities.horizon}:</span>
-            <span className="font-mono font-bold text-white">{stock.targets?.targetPrice} {stock.currency}</span>
+            <span><ColHint k="precio_objetivo">Objetivo cuantitativo activo para {probabilities.horizon}</ColHint>:</span>
+            <span className="font-mono font-bold text-white">
+              {stock.targets?.targetPrice} {stock.currency}{' '}
+              <span className="text-emerald-400">(+{probabilities.targetReturnPotential}%)</span>
+            </span>
           </div>
         </div>
       </div>
@@ -624,9 +647,9 @@ Horizonte: ${probabilities.horizon || selectedHorizon}
               {deliberation?.coordinator?.summary}
             </p>
             <div className="pt-2 flex flex-wrap items-center gap-3 text-xs font-mono text-slate-400">
-              <span>Zona de entrada: <strong className="text-white">{deliberation?.coordinator?.entryZone}</strong></span>
+              <span><ColHint k="zona_entrada">Zona de entrada</ColHint>: <strong className="text-white">{deliberation?.coordinator?.entryZone}</strong></span>
               <span>&bull;</span>
-              <span>Precio Objetivo: <strong className="text-emerald-400">{deliberation?.coordinator?.targetPrice}</strong></span>
+              <span><ColHint k="precio_objetivo">Precio Objetivo</ColHint>: <strong className="text-emerald-400">{deliberation?.coordinator?.targetPrice}</strong></span>
               <span>&bull;</span>
               <button
                 onClick={() => {
@@ -634,7 +657,7 @@ Horizonte: ${probabilities.horizon || selectedHorizon}
                   setRecordedSuccess(true);
                   setTimeout(() => setRecordedSuccess(false), 2500);
                 }}
-                className="px-2.5 py-1 bg-emerald-950/80 hover:bg-emerald-900 border border-emerald-700/60 text-emerald-300 rounded font-bold transition-all flex items-center gap-1.5"
+                className="no-print px-2.5 py-1 bg-emerald-950/80 hover:bg-emerald-900 border border-emerald-700/60 text-emerald-300 rounded font-bold transition-all flex items-center gap-1.5"
                 title="Añadir esta recomendación al registro histórico auditable"
               >
                 {recordedSuccess ? <Check className="w-3 h-3 text-emerald-400" /> : <PlusCircle className="w-3 h-3 text-emerald-400" />}
@@ -644,9 +667,9 @@ Horizonte: ${probabilities.horizon || selectedHorizon}
           </div>
 
           <div className="shrink-0 text-right">
-            <span className="text-[10px] text-slate-400 block font-mono">STOP DINÁMICO ESTRUCTURAL</span>
+            <span className="text-[10px] text-slate-400 block font-mono"><ColHint k="stop_loss">STOP DINÁMICO ESTRUCTURAL</ColHint></span>
             <span className="text-xs font-mono font-bold text-rose-400 bg-rose-950/80 px-2.5 py-1 rounded border border-rose-800/60 inline-block mt-0.5">
-              {deliberation?.coordinator?.stopLoss || stock.targets?.stopLoss} {stock.currency}
+              {deliberation?.coordinator?.stopLoss || `${stock.targets?.stopLoss} ${stock.currency}`}
             </span>
           </div>
         </div>

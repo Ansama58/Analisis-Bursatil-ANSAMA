@@ -20,6 +20,17 @@ import AiConfigModal from './components/modals/AiConfigModal';
 import AddStockModal from './components/modals/AddStockModal';
 
 import { MarketProvider } from './context/MarketContext';
+import { GlossaryProvider } from './context/GlossaryContext';
+
+const SCREEN_TITLES = {
+  dashboard: '1. Panel Principal',
+  analyzer: '2. Analizador Cuantitativo de Valores',
+  'ai-report': '3. Informe IA & Debate Multi-Agente',
+  watchlist: '4. Lista de Seguimiento ANSAMA',
+  screener: '5. Buscador de Oportunidades (Screener)',
+  comparator: '6. Comparador de Empresas Cara a Cara',
+  history: '7. Histórico y Auditoría de Predicciones',
+};
 
 export default function App() {
   const [currentScreen, setCurrentScreen] = useState('dashboard');
@@ -32,7 +43,8 @@ export default function App() {
 
   return (
     <MarketProvider>
-      <div className="flex h-screen w-screen overflow-hidden bg-[#070b18] text-slate-100 font-sans">
+      <GlossaryProvider>
+      <div className="print-root flex h-screen w-screen overflow-hidden bg-[#070b18] text-slate-100 font-sans">
         {/* Lateral Dark Navy Sidebar (Desktop & Mobile Drawer) */}
         <Sidebar
           currentScreen={currentScreen}
@@ -43,7 +55,7 @@ export default function App() {
         />
 
         {/* Main Terminal Area */}
-        <div className="flex-1 flex flex-col h-full overflow-hidden min-w-0">
+        <div className="print-main flex-1 flex flex-col h-full overflow-hidden min-w-0">
           {/* Header Bar */}
           <Header
             onLockTerminal={() => setIsLocked(true)}
@@ -57,7 +69,25 @@ export default function App() {
           <IndicesBar />
 
           {/* Scrollable Content Viewport */}
-          <main className="flex-1 overflow-y-auto p-3 sm:p-4 md:p-6 pb-20 md:pb-12 bg-[#080d1e]">
+          <main className="print-scroll flex-1 overflow-y-auto p-3 sm:p-4 md:p-6 pb-20 md:pb-12 bg-[#080d1e]">
+            {/* Formal Print / PDF Report Header (Hidden on screen, visible on print/PDF) */}
+            <div className="print-only mb-4 pb-3 border-b-2 border-slate-300">
+              <div className="flex items-center justify-between">
+                <div>
+                  <div className="text-xs font-mono font-bold uppercase tracking-wider text-slate-600">
+                    ANSAMA ANALYTICS &bull; Terminal Bursátil Inteligente
+                  </div>
+                  <h1 className="text-lg font-black text-slate-900 mt-0.5">
+                    {SCREEN_TITLES[currentScreen] || 'Informe del Terminal'}
+                  </h1>
+                </div>
+                <div className="text-right text-xs font-mono text-slate-600">
+                  <div>Fecha de emisión: {new Date().toLocaleDateString('es-ES')} {new Date().toLocaleTimeString('es-ES', { hour: '2-digit', minute: '2-digit' })}</div>
+                  <div>Documento generado en formato imprimible / PDF</div>
+                </div>
+              </div>
+            </div>
+
             <div className="max-w-[1600px] mx-auto pb-4 md:pb-12">
               <ErrorBoundary>
                 {currentScreen === 'dashboard' && (
@@ -113,7 +143,7 @@ export default function App() {
           </main>
 
           {/* Mobile Bottom Navigation Bar (md:hidden) */}
-          <nav className="md:hidden fixed bottom-0 left-0 right-0 h-14 bg-[#090f20]/95 backdrop-blur-md border-t border-slate-800 flex items-center justify-around px-2 z-30 select-none">
+          <nav className="no-print md:hidden fixed bottom-0 left-0 right-0 h-14 bg-[#090f20]/95 backdrop-blur-md border-t border-slate-800 flex items-center justify-around px-2 z-30 select-none">
             <button
               onClick={() => { setCurrentScreen('dashboard'); setIsMobileMenuOpen(false); }}
               className={`flex flex-col items-center justify-center flex-1 py-1 transition-colors ${
@@ -196,6 +226,7 @@ export default function App() {
           onClose={() => setActiveModal(null)}
         />
       </div>
+      </GlossaryProvider>
     </MarketProvider>
   );
 }

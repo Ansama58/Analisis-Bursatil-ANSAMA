@@ -7,6 +7,8 @@ import { generateMultiAgentDeliberation } from '../services/aiMultiAgentEngine';
 import { 
   getStoredRecommendations, 
   saveStoredRecommendations, 
+  clearStoredRecommendations,
+  resetDefaultRecommendations,
   calculateHistoricalSummary, 
   auditRecommendationsAgainstLive, 
   recordNewRecommendation 
@@ -21,16 +23,54 @@ import {
 const STORAGE_KEY_CUSTOM_STOCKS = 'ansama_custom_stocks';
 const STORAGE_KEY_IS_BLANK = 'ansama_mode_blank';
 
+/**
+ * Migrates previously saved legacy generic stocks (identical rsi14=59.2 & rev=+11.8%)
+ * to calibrated per-ticker profiles automatically.
+ */
+function upgradeSavedStockIfLegacy(stock) {
+  if (!stock || !stock.symbol) return stock;
+  const cleanSym = String(stock.symbol).toUpperCase().split('.')[0];
+  const isLegacyGeneric =
+    stock.technicalMetrics?.rsi14 === 59.2 &&
+    stock.technicalMetrics?.macd === 'Alcista (+0.64)' &&
+    stock.fundamentalMetrics?.revenueGrowthYoY === '+11.8%';
+
+  if (isLegacyGeneric || INITIAL_STOCKS[cleanSym]) {
+    // Only upgrade if it doesn't already have real customized live API data
+    if (!stock._isLive && (isLegacyGeneric || stock.scores?.technical === 82)) {
+      return createCustomStock({
+        symbol: stock.symbol,
+        name: stock.name,
+        price: stock.price,
+        market: stock.market,
+        sector: stock.sector,
+      });
+    }
+  }
+  return stock;
+}
+
 function getInitialStocks() {
   if (typeof window === 'undefined') return INITIAL_STOCKS;
   try {
     const isBlank = localStorage.getItem(STORAGE_KEY_IS_BLANK) === 'true';
     const savedCustom = localStorage.getItem(STORAGE_KEY_CUSTOM_STOCKS);
     if (isBlank) {
-      return savedCustom ? JSON.parse(savedCustom) : {};
+      if (!savedCustom) return {};
+      const parsed = JSON.parse(savedCustom);
+      const upgraded = {};
+      for (const [k, v] of Object.entries(parsed)) {
+        upgraded[k] = upgradeSavedStockIfLegacy(v);
+      }
+      return upgraded;
     }
     if (savedCustom) {
-      return { ...INITIAL_STOCKS, ...JSON.parse(savedCustom) };
+      const parsed = JSON.parse(savedCustom);
+      const upgraded = {};
+      for (const [k, v] of Object.entries(parsed)) {
+        upgraded[k] = upgradeSavedStockIfLegacy(v);
+      }
+      return { ...INITIAL_STOCKS, ...upgraded };
     }
   } catch (e) {
     console.warn('Error reading initial stocks:', e);
@@ -41,13 +81,27 @@ function getInitialStocks() {
 const MarketContext = createContext(null);
 
 /**
- * Enriches any stock data object with the dynamic AI engine (Scoring, Multi-Agent & Predictor)
+ * Enriches any stock data object with the dynamic AI engine (Scoring, Multi-Agent & Horizon Predictor)
  */
-function enrichStockWithAi(rawStock, weights, horizon = '3M') {
+export function enrichStockWithAi(rawStock, weights, horizon = '3M') {
   if (!rawStock) return rawStock;
   const scoring = calculateAnsamaScores(rawStock, weights);
   const predictions = calculatePredictiveEstimates(rawStock, horizon, scoring.ansamaScore);
-  const deliberation = generateMultiAgentDeliberation(rawStock, scoring, predictions);
+
+  const horizonTargets = {
+    ...(rawStock.targets || {}),
+    targetPrice: predictions.targetPrice,
+    stopLoss: predictions.stopLoss,
+    entryZoneMin: predictions.entryZoneMin,
+    entryZoneMax: predictions.entryZoneMax,
+  };
+
+  const stockForDelib = {
+    ...rawStock,
+    targets: horizonTargets,
+  };
+
+  const deliberation = generateMultiAgentDeliberation(stockForDelib, scoring, predictions);
 
   return {
     ...rawStock,
@@ -58,6 +112,7 @@ function enrichStockWithAi(rawStock, weights, horizon = '3M') {
     elevatingFactors: scoring.elevatingFactors,
     reducingFactors: scoring.reducingFactors,
     weightsUsed: scoring.weights,
+    targets: horizonTargets,
     probabilities: {
       outperform3M: predictions.outperformProbability,
       positiveReturn: predictions.positiveReturnProbability,
@@ -67,6 +122,7 @@ function enrichStockWithAi(rawStock, weights, horizon = '3M') {
       confidence: predictions.confidence,
       riskRewardRatio: predictions.riskRewardRatio,
       horizon: predictions.horizon,
+      horizonKey: predictions.horizonKey,
       allHorizons: predictions.allHorizons,
     },
     agentsDeliberation: deliberation,
@@ -134,13 +190,13 @@ export function MarketProvider({ children }) {
         const [loadedIndices, loadedNews, currentStockData] = await Promise.all([
           marketDataService.getIndices(),
           marketDataService.getMarketNews(),
-          marketDataService.getStock(selectedTicker),
+          selectedTicker ? marketDataService.getStock(selectedTicker) : Promise.resolve(null),
         ]);
 
         if (isMounted) {
           if (loadedIndices) setIndices(loadedIndices);
           if (loadedNews) setMarketNews(loadedNews);
-          if (currentStockData) {
+          if (currentStockData && selectedTicker) {
             setRawStocks((prev) => ({
               ...prev,
               [selectedTicker]: currentStockData,
@@ -306,11 +362,12 @@ export function MarketProvider({ children }) {
     setFreshnessAlerts([]);
   }, []);
 
-  // Clear all stocks (Blank slate mode requested by user)
+  // Clear all stocks & history (Blank slate mode requested by user)
   const clearAllStocks = useCallback(() => {
     setRawStocks({});
     setSelectedTicker(null);
     setIsBlankMode(true);
+    setRecommendations(clearStoredRecommendations());
     if (typeof window !== 'undefined') {
       try {
         localStorage.setItem(STORAGE_KEY_IS_BLANK, 'true');
@@ -321,11 +378,12 @@ export function MarketProvider({ children }) {
     }
   }, []);
 
-  // Restore default benchmark/demo stocks
+  // Restore default benchmark/demo stocks & history
   const restoreDefaultStocks = useCallback(() => {
     setRawStocks(INITIAL_STOCKS);
     setSelectedTicker('NVDA');
     setIsBlankMode(false);
+    setRecommendations(resetDefaultRecommendations());
     if (typeof window !== 'undefined') {
       try {
         localStorage.removeItem(STORAGE_KEY_IS_BLANK);
@@ -334,6 +392,15 @@ export function MarketProvider({ children }) {
         console.warn('Error resetting demo stocks:', e);
       }
     }
+  }, []);
+
+  // Direct history clear / restore controls
+  const clearHistory = useCallback(() => {
+    setRecommendations(clearStoredRecommendations());
+  }, []);
+
+  const restoreDefaultHistory = useCallback(() => {
+    setRecommendations(resetDefaultRecommendations());
   }, []);
 
   // Add a user custom stock (from form, catalog or ticker input)
@@ -433,6 +500,8 @@ export function MarketProvider({ children }) {
     searchTickers,
     clearAllStocks,
     restoreDefaultStocks,
+    clearHistory,
+    restoreDefaultHistory,
     addCustomStock,
     removeStock,
     popularCatalog: POPULAR_STOCKS_CATALOG,

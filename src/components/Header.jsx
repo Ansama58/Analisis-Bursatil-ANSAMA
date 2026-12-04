@@ -14,7 +14,8 @@ import {
   Plus,
   Trash2,
   RotateCcw,
-  Sparkles
+  Sparkles,
+  Printer
 } from 'lucide-react';
 import { useMarket } from '../context/MarketContext';
 
@@ -78,7 +79,7 @@ export default function Header({ onLockTerminal, onOpenSources, onOpenAddStock, 
   }, [searchQuery, searchTickers]);
 
   return (
-    <header className="h-16 bg-[#090f20] border-b border-slate-800 px-3 md:px-6 flex items-center justify-between shrink-0 z-20 gap-2">
+    <header className="no-print h-16 bg-[#090f20] border-b border-slate-800 px-3 md:px-6 flex items-center justify-between shrink-0 z-20 gap-2">
       {/* Mobile Hamburger toggle & Left Quick universal search */}
       <div className="flex items-center gap-2 md:gap-4 flex-1 max-w-xl min-w-0">
         <button
@@ -183,7 +184,7 @@ export default function Header({ onLockTerminal, onOpenSources, onOpenAddStock, 
           ) : (
             <button
               onClick={() => {
-                if (window.confirm('¿Deseas dejar el terminal en blanco para introducir únicamente tus propias empresas a analizar? Podrás restaurar los ejemplos en cualquier momento.')) {
+                if (window.confirm('¿Deseas dejar el terminal en blanco (incluyendo lista e historial) para introducir únicamente tus propias empresas a analizar? Podrás restaurar los ejemplos en cualquier momento.')) {
                   clearAllStocks();
                 }
               }}
@@ -252,6 +253,16 @@ export default function Header({ onLockTerminal, onOpenSources, onOpenAddStock, 
         >
           <RefreshCw className={`w-3.5 h-3.5 ${isLoading ? 'animate-spin text-cyan-400' : ''}`} />
           <span className="hidden xl:inline text-[11px]">{isLoading ? 'Cargando...' : 'Refrescar'}</span>
+        </button>
+
+        {/* Print / Save PDF button */}
+        <button
+          onClick={() => window.print()}
+          className="px-2.5 py-2 bg-slate-900 hover:bg-blue-950/60 border border-slate-700/80 hover:border-blue-600/60 rounded-lg text-slate-300 hover:text-cyan-300 transition-all flex items-center gap-1.5 text-xs font-mono"
+          title="Imprimir o guardar resultados de esta pantalla en PDF"
+        >
+          <Printer className="w-3.5 h-3.5 text-cyan-400" />
+          <span className="hidden xl:inline text-[11px]">PDF</span>
         </button>
 
         {/* Dual Market Clocks */}

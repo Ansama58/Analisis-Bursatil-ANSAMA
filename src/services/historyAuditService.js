@@ -6,13 +6,29 @@ import { HISTORICAL_RECOMMENDATIONS as INITIAL_RECOMMENDATIONS, HISTORICAL_SUMMA
 
 const STORAGE_KEY_HISTORY = 'ansama_audit_recommendations';
 
+export const EMPTY_HISTORICAL_SUMMARY = {
+  totalPredictions: 0,
+  directionAccuracy: 0,
+  targetReached: 0,
+  stopHit: 0,
+  pending: 0,
+  avgReturnVsBenchmark: '+0.0%',
+  winLossRatio: 0,
+  validatedHorizons: {
+    m1: { total: 0, hits: 0, accuracy: 0, avgAlpha: '+0.0%' },
+    m3: { total: 0, hits: 0, accuracy: 0, avgAlpha: '+0.0%' },
+    m6: { total: 0, hits: 0, accuracy: 0, avgAlpha: '+0.0%' },
+    m12: { total: 0, hits: 0, accuracy: 0, avgAlpha: '+0.0%' },
+  },
+};
+
 export function getStoredRecommendations() {
   if (typeof window === 'undefined') return [...INITIAL_RECOMMENDATIONS];
   try {
     const raw = localStorage.getItem(STORAGE_KEY_HISTORY);
-    if (raw) {
+    if (raw !== null) {
       const parsed = JSON.parse(raw);
-      if (Array.isArray(parsed) && parsed.length > 0) {
+      if (Array.isArray(parsed)) {
         return parsed;
       }
     }
@@ -32,12 +48,23 @@ export function saveStoredRecommendations(list) {
   }
 }
 
+export function clearStoredRecommendations() {
+  saveStoredRecommendations([]);
+  return [];
+}
+
+export function resetDefaultRecommendations() {
+  const defaults = [...INITIAL_RECOMMENDATIONS];
+  saveStoredRecommendations(defaults);
+  return defaults;
+}
+
 /**
  * Recalculates historical performance metrics based on verified recommendations.
  */
 export function calculateHistoricalSummary(recommendations) {
   if (!Array.isArray(recommendations) || recommendations.length === 0) {
-    return { ...INITIAL_SUMMARY };
+    return { ...EMPTY_HISTORICAL_SUMMARY };
   }
 
   const total = recommendations.length;
@@ -99,9 +126,22 @@ export function calculateHistoricalSummary(recommendations) {
     }
   });
 
-  const accuracy = total > 0 ? Number(((correctDirection / total) * 100).toFixed(1)) : 80.0;
-  const avgAlpha = alphaCount > 0 ? `+${(totalAlphaSum / alphaCount).toFixed(1)}%` : '+14.6%';
-  const winLossRatio = stopHit > 0 ? Number((targetReached / stopHit).toFixed(1)) : 3.8;
+  const accuracy = total > 0 ? Number(((correctDirection / total) * 100).toFixed(1)) : 0;
+  const avgAlphaNum = alphaCount > 0 ? (totalAlphaSum / alphaCount) : 0;
+  const avgAlpha = `${avgAlphaNum >= 0 ? '+' : ''}${avgAlphaNum.toFixed(1)}%`;
+  const winLossRatio = stopHit > 0 ? Number((targetReached / stopHit).toFixed(1)) : targetReached;
+
+  const formatHorizon = (stats) => {
+    if (stats.total === 0) return { total: 0, hits: 0, accuracy: 0, avgAlpha: '+0.0%' };
+    const acc = Number(((stats.hits / stats.total) * 100).toFixed(1));
+    const avg = stats.alphaSum / stats.total;
+    return {
+      total: stats.total,
+      hits: stats.hits,
+      accuracy: acc,
+      avgAlpha: `${avg >= 0 ? '+' : ''}${avg.toFixed(1)}%`,
+    };
+  };
 
   return {
     totalPredictions: total,
@@ -112,30 +152,10 @@ export function calculateHistoricalSummary(recommendations) {
     avgReturnVsBenchmark: avgAlpha,
     winLossRatio,
     validatedHorizons: {
-      m1: {
-        total: hStats.m1.total || 48,
-        hits: hStats.m1.hits || 39,
-        accuracy: hStats.m1.total > 0 ? Number(((hStats.m1.hits / hStats.m1.total) * 100).toFixed(1)) : 81.2,
-        avgAlpha: '+3.2%',
-      },
-      m3: {
-        total: hStats.m3.total || 42,
-        hits: hStats.m3.hits || 33,
-        accuracy: hStats.m3.total > 0 ? Number(((hStats.m3.hits / hStats.m3.total) * 100).toFixed(1)) : 78.5,
-        avgAlpha: '+7.4%',
-      },
-      m6: {
-        total: hStats.m6.total || 34,
-        hits: hStats.m6.hits || 27,
-        accuracy: hStats.m6.total > 0 ? Number(((hStats.m6.hits / hStats.m6.total) * 100).toFixed(1)) : 79.4,
-        avgAlpha: '+12.1%',
-      },
-      m12: {
-        total: 24,
-        hits: 19,
-        accuracy: 79.1,
-        avgAlpha: '+18.8%',
-      },
+      m1: formatHorizon(hStats.m1),
+      m3: formatHorizon(hStats.m3),
+      m6: formatHorizon(hStats.m6),
+      m12: hStats.m12.total > 0 ? formatHorizon(hStats.m12) : formatHorizon(hStats.m6),
     }
   };
 }
@@ -208,8 +228,8 @@ export function recordNewRecommendation(stock, horizon = '3M') {
   const id = `REC-2026-${String(list.length + 80).padStart(3, '0')}`;
   const nowStr = new Date().toLocaleDateString('es-ES', { day: '2-digit', month: '2-digit', year: 'numeric' });
 
-  const targetPrice = targets.targetPrice || (price * 1.20);
-  const stopLoss = targets.stopLoss || (price * 0.92);
+  const targetPrice = targets.targetPrice || Number((price * 1.20).toFixed(2));
+  const stopLoss = targets.stopLoss || Number((price * 0.92).toFixed(2));
 
   const newEntry = {
     id,

@@ -783,24 +783,39 @@ export const STOCKS_DATA = {
  * Pre-calibrated database of major global & Spanish stocks ready for instant addition
  */
 export const POPULAR_STOCKS_CATALOG = [
-  { symbol: 'SAN.MC', name: 'Banco Santander', market: 'Europe', exchange: 'IBEX 35', currency: '€', sector: 'Banca & Finanzas', price: 4.62, per: 6.2, dividendYield: '4.95%' },
-  { symbol: 'BBVA.MC', name: 'BBVA S.A.', market: 'Europe', exchange: 'IBEX 35', currency: '€', sector: 'Banca & Finanzas', price: 9.35, per: 6.8, dividendYield: '5.20%' },
-  { symbol: 'IBE.MC', name: 'Iberdrola S.A.', market: 'Europe', exchange: 'IBEX 35', currency: '€', sector: 'Utilities & Energía', price: 13.92, per: 15.2, dividendYield: '4.45%' },
-  { symbol: 'ITX.MC', name: 'Inditex S.A.', market: 'Europe', exchange: 'IBEX 35', currency: '€', sector: 'Retail & Moda Global', price: 52.40, per: 24.2, dividendYield: '3.25%' },
-  { symbol: 'REP.MC', name: 'Repsol S.A.', market: 'Europe', exchange: 'IBEX 35', currency: '€', sector: 'Energía & Petróleo', price: 12.15, per: 5.4, dividendYield: '7.10%' },
-  { symbol: 'TEF.MC', name: 'Telefónica S.A.', market: 'Europe', exchange: 'IBEX 35', currency: '€', sector: 'Telecomunicaciones', price: 4.28, per: 12.1, dividendYield: '7.00%' },
-  { symbol: 'CABK.MC', name: 'CaixaBank S.A.', market: 'Europe', exchange: 'IBEX 35', currency: '€', sector: 'Banca Comercial', price: 5.48, per: 7.1, dividendYield: '6.40%' },
-  { symbol: 'FER.MC', name: 'Ferrovial SE', market: 'Europe', exchange: 'IBEX 35 / Euronext', currency: '€', sector: 'Infraestructuras', price: 38.60, per: 28.4, dividendYield: '1.90%' },
-  { symbol: 'NVDA', name: 'NVIDIA Corp', market: 'US', exchange: 'NASDAQ', currency: '$', sector: 'Semiconductores & IA', price: 184.86, per: 45.2, dividendYield: '0.04%' },
-  { symbol: 'MSFT', name: 'Microsoft Corp', market: 'US', exchange: 'NASDAQ', currency: '$', sector: 'Software & Cloud', price: 432.20, per: 33.8, dividendYield: '0.74%' },
-  { symbol: 'AAPL', name: 'Apple Inc.', market: 'US', exchange: 'NASDAQ', currency: '$', sector: 'Hardware & Servicios', price: 235.50, per: 32.1, dividendYield: '0.45%' },
-  { symbol: 'AMZN', name: 'Amazon.com Inc.', market: 'US', exchange: 'NASDAQ', currency: '$', sector: 'Comercio & Cloud AWS', price: 198.50, per: 38.4, dividendYield: '0.00%' },
-  { symbol: 'GOOGL', name: 'Alphabet / Google', market: 'US', exchange: 'NASDAQ', currency: '$', sector: 'Publicidad & IA', price: 178.20, per: 24.5, dividendYield: '0.45%' },
-  { symbol: 'TSLA', name: 'Tesla Inc.', market: 'US', exchange: 'NASDAQ', currency: '$', sector: 'Vehículos Eléctricos & IA', price: 254.20, per: 78.5, dividendYield: '0.00%' },
-  { symbol: 'META', name: 'Meta Platforms Inc.', market: 'US', exchange: 'NASDAQ', currency: '$', sector: 'Redes Sociales & IA', price: 585.40, per: 27.2, dividendYield: '0.35%' },
-  { symbol: 'SAP.DE', name: 'SAP SE', market: 'Europe', exchange: 'DAX 40', currency: '€', sector: 'Software Empresarial', price: 215.40, per: 31.5, dividendYield: '1.15%' },
-  { symbol: 'ASML.AS', name: 'ASML Holding', market: 'Europe', exchange: 'Euronext', currency: '€', sector: 'Semiconductores', price: 668.50, per: 36.2, dividendYield: '0.95%' },
+  { symbol: 'SAN.MC', name: 'Banco Santander', market: 'Europe', exchange: 'IBEX 35', currency: '€', sector: 'Banca & Finanzas', price: 4.62, changePercent: -0.86, per: 6.2, evEbitda: 5.1, dividendYield: '4.95%', rsi14: 49.5, macd: 'Neutral (-0.02)', revGrowth: '+8.2%', opMargin: '48.2%', roic: '12.4%', debtEbitda: 'N/A (Banca)', beta: 1.18, momentum: 'Medio', nearSupport: true, distanceToSupport: '+0.8%' },
+  { symbol: 'BBVA.MC', name: 'BBVA S.A.', market: 'Europe', exchange: 'IBEX 35', currency: '€', sector: 'Banca & Finanzas', price: 9.35, changePercent: 0.45, per: 6.8, evEbitda: 5.4, dividendYield: '5.20%', rsi14: 55.4, macd: 'Alcista (+0.14)', revGrowth: '+14.2%', opMargin: '46.5%', roic: '14.8%', debtEbitda: 'N/A (Banca)', beta: 1.15, momentum: 'Medio', nearSupport: true, distanceToSupport: '+1.9%' },
+  { symbol: 'IBE.MC', name: 'Iberdrola S.A.', market: 'Europe', exchange: 'IBEX 35', currency: '€', sector: 'Utilities & Energía', price: 13.92, changePercent: 1.31, per: 15.2, evEbitda: 9.2, dividendYield: '4.45%', rsi14: 61.4, macd: 'Alcista (+0.21)', revGrowth: '+9.4%', opMargin: '27.4%', roic: '8.4%', debtEbitda: '3.1x', beta: 0.72, momentum: 'Alto', nearSupport: true, distanceToSupport: '+1.2%' },
+  { symbol: 'ITX.MC', name: 'Inditex S.A.', market: 'Europe', exchange: 'IBEX 35', currency: '€', sector: 'Retail & Moda Global', price: 52.40, changePercent: 1.85, per: 24.2, evEbitda: 13.8, dividendYield: '3.25%', rsi14: 63.8, macd: 'Alcista (+1.15)', revGrowth: '+10.8%', opMargin: '23.8%', roic: '30.1%', debtEbitda: '-1.4x (Caja neta)', beta: 0.88, momentum: 'Alto', nearSupport: false, distanceToSupport: '+3.1%' },
+  { symbol: 'REP.MC', name: 'Repsol S.A.', market: 'Europe', exchange: 'IBEX 35', currency: '€', sector: 'Energía & Petróleo', price: 12.15, changePercent: -0.42, per: 5.4, evEbitda: 3.9, dividendYield: '7.10%', rsi14: 46.2, macd: 'Neutral (-0.08)', revGrowth: '-3.2%', opMargin: '11.4%', roic: '10.6%', debtEbitda: '0.65x', beta: 1.08, momentum: 'Bajo', nearSupport: true, distanceToSupport: '+1.4%' },
+  { symbol: 'TEF.MC', name: 'Telefónica S.A.', market: 'Europe', exchange: 'IBEX 35', currency: '€', sector: 'Telecomunicaciones', price: 4.28, changePercent: 0.12, per: 12.1, evEbitda: 5.6, dividendYield: '7.00%', rsi14: 48.0, macd: 'Neutral (+0.01)', revGrowth: '+2.1%', opMargin: '14.8%', roic: '6.2%', debtEbitda: '2.8x', beta: 0.76, momentum: 'Bajo', nearSupport: true, distanceToSupport: '+0.5%' },
+  { symbol: 'CABK.MC', name: 'CaixaBank S.A.', market: 'Europe', exchange: 'IBEX 35', currency: '€', sector: 'Banca Comercial', price: 5.48, changePercent: 0.92, per: 7.1, evEbitda: 5.3, dividendYield: '6.40%', rsi14: 58.6, macd: 'Alcista (+0.09)', revGrowth: '+11.5%', opMargin: '49.0%', roic: '15.2%', debtEbitda: 'N/A (Banca)', beta: 1.05, momentum: 'Alto', nearSupport: false, distanceToSupport: '+2.8%' },
+  { symbol: 'FER.MC', name: 'Ferrovial SE', market: 'Europe', exchange: 'IBEX 35 / Euronext', currency: '€', sector: 'Infraestructuras', price: 38.60, changePercent: 0.74, per: 28.4, evEbitda: 17.5, dividendYield: '1.90%', rsi14: 57.1, macd: 'Alcista (+0.48)', revGrowth: '+7.8%', opMargin: '16.5%', roic: '9.1%', debtEbitda: '4.1x', beta: 0.92, momentum: 'Medio-Alto', nearSupport: false, distanceToSupport: '+2.4%' },
+  { symbol: 'NVDA', name: 'NVIDIA Corp', market: 'US', exchange: 'NASDAQ', currency: '$', sector: 'Semiconductores & IA', price: 184.86, changePercent: 2.39, per: 45.2, evEbitda: 35.8, dividendYield: '0.04%', rsi14: 64.2, macd: 'Alcista (+3.42)', revGrowth: '+122.4%', opMargin: '62.1%', roic: '59.2%', debtEbitda: '0.24x', beta: 1.65, momentum: 'Muy Alto', nearSupport: false, distanceToSupport: '+8.2%' },
+  { symbol: 'MSFT', name: 'Microsoft Corp', market: 'US', exchange: 'NASDAQ', currency: '$', sector: 'Software & Cloud', price: 432.20, changePercent: 0.65, per: 33.8, evEbitda: 22.4, dividendYield: '0.74%', rsi14: 56.8, macd: 'Neutral / Transición alcista', revGrowth: '+15.2%', opMargin: '44.8%', roic: '29.4%', debtEbitda: '0.45x', beta: 0.96, momentum: 'Medio-Alto', nearSupport: true, distanceToSupport: '+1.8%' },
+  { symbol: 'AAPL', name: 'Apple Inc.', market: 'US', exchange: 'NASDAQ', currency: '$', sector: 'Hardware & Servicios', price: 235.50, changePercent: 0.88, per: 32.1, evEbitda: 24.5, dividendYield: '0.45%', rsi14: 60.4, macd: 'Alcista (+1.62)', revGrowth: '+6.4%', opMargin: '31.2%', roic: '52.0%', debtEbitda: '0.78x', beta: 1.12, momentum: 'Medio-Alto', nearSupport: false, distanceToSupport: '+2.9%' },
+  { symbol: 'AMZN', name: 'Amazon.com Inc.', market: 'US', exchange: 'NASDAQ', currency: '$', sector: 'Comercio & Cloud AWS', price: 198.50, changePercent: 1.59, per: 38.4, evEbitda: 18.2, dividendYield: '0.00%', rsi14: 59.2, macd: 'Alcista (+1.85)', revGrowth: '+12.5%', opMargin: '10.8%', roic: '17.1%', debtEbitda: '0.85x', beta: 1.22, momentum: 'Alto', nearSupport: false, distanceToSupport: '+3.5%' },
+  { symbol: 'GOOGL', name: 'Alphabet / Google', market: 'US', exchange: 'NASDAQ', currency: '$', sector: 'Publicidad & IA', price: 178.20, changePercent: 1.12, per: 24.5, evEbitda: 15.8, dividendYield: '0.45%', rsi14: 54.6, macd: 'Alcista (+0.95)', revGrowth: '+14.8%', opMargin: '32.1%', roic: '28.5%', debtEbitda: '-0.6x (Caja neta)', beta: 1.05, momentum: 'Medio-Alto', nearSupport: true, distanceToSupport: '+1.7%' },
+  { symbol: 'TSLA', name: 'Tesla Inc.', market: 'US', exchange: 'NASDAQ', currency: '$', sector: 'Vehículos Eléctricos & IA', price: 254.20, changePercent: -1.25, per: 78.5, evEbitda: 48.2, dividendYield: '0.00%', rsi14: 68.4, macd: 'Alcista (+4.10)', revGrowth: '+4.2%', opMargin: '8.9%', roic: '11.4%', debtEbitda: '0.35x', beta: 1.92, momentum: 'Alto', nearSupport: false, distanceToSupport: '+12.4%' },
+  { symbol: 'META', name: 'Meta Platforms Inc.', market: 'US', exchange: 'NASDAQ', currency: '$', sector: 'Redes Sociales & IA', price: 585.40, changePercent: 1.42, per: 27.2, evEbitda: 16.4, dividendYield: '0.35%', rsi14: 62.5, macd: 'Alcista (+5.20)', revGrowth: '+21.4%', opMargin: '41.2%', roic: '31.8%', debtEbitda: '0.20x', beta: 1.28, momentum: 'Alto', nearSupport: false, distanceToSupport: '+4.1%' },
+  { symbol: 'AMD', name: 'Advanced Micro Devices', market: 'US', exchange: 'NASDAQ', currency: '$', sector: 'Semiconductores', price: 145.00, changePercent: -0.78, per: 48.5, evEbitda: 31.2, dividendYield: '0.00%', rsi14: 48.2, macd: 'Neutral (-0.45)', revGrowth: '+17.6%', opMargin: '16.8%', roic: '12.4%', debtEbitda: '0.32x', beta: 1.62, momentum: 'Medio', nearSupport: true, distanceToSupport: '+1.6%' },
+  { symbol: 'SAP.DE', name: 'SAP SE', market: 'Europe', exchange: 'DAX 40', currency: '€', sector: 'Software Empresarial', price: 215.40, changePercent: 1.51, per: 31.5, evEbitda: 19.4, dividendYield: '1.15%', rsi14: 62.1, macd: 'Alcista (+2.40)', revGrowth: '+11.4%', opMargin: '26.8%', roic: '15.2%', debtEbitda: '0.35x', beta: 0.94, momentum: 'Alto', nearSupport: false, distanceToSupport: '+2.5%' },
+  { symbol: 'ASML.AS', name: 'ASML Holding', market: 'Europe', exchange: 'Euronext', currency: '€', sector: 'Semiconductores', price: 668.50, changePercent: 2.10, per: 36.2, evEbitda: 28.5, dividendYield: '0.95%', rsi14: 55.8, macd: 'Alcista (+4.90)', revGrowth: '+18.4%', opMargin: '32.6%', roic: '38.4%', debtEbitda: '0.45x', beta: 1.32, momentum: 'Medio-Alto', nearSupport: true, distanceToSupport: '+1.5%' },
+  { symbol: 'INTC', name: 'Intel Corporation', market: 'US', exchange: 'NASDAQ', currency: '$', sector: 'Semiconductores', price: 22.40, changePercent: -3.15, per: 85.0, evEbitda: 14.5, dividendYield: '0.00%', rsi14: 29.4, macd: 'Bajista (-1.20)', revGrowth: '-14.0%', opMargin: '4.1%', roic: '2.8%', debtEbitda: '4.2x', beta: 1.48, momentum: 'Bajo', nearSupport: false, distanceToSupport: '-4.2%' },
 ];
+
+/**
+ * Deterministic hash from ticker string so any arbitrary custom ticker gets
+ * unique, reproducible quantitative baseline metrics instead of identical clones.
+ */
+function hashTicker(sym) {
+  let h = 2166136261;
+  for (let i = 0; i < sym.length; i++) {
+    h ^= sym.charCodeAt(i);
+    h = Math.imul(h, 16777619);
+  }
+  return Math.abs(h);
+}
 
 /**
  * Universal Stock Generator: creates a full, consistent, and mathematically reliable
@@ -809,27 +824,80 @@ export const POPULAR_STOCKS_CATALOG = [
 export function createCustomStock(params) {
   const rawSymbol = String(params.symbol || 'EMPRESA').toUpperCase().trim();
   const cleanSym = rawSymbol.split('.')[0];
-  const isEurope = params.market === 'Europe' || rawSymbol.includes('.MC') || rawSymbol.includes('.DE') || rawSymbol.includes('.PA') || rawSymbol.includes('.AS');
-  const symbol = isEurope && !rawSymbol.includes('.') ? `${cleanSym}.MC` : rawSymbol;
-  
-  // Check if we have pre-calibrated popular stock data
+  const isEurope =
+    params.market === 'Europe' ||
+    rawSymbol.includes('.MC') ||
+    rawSymbol.includes('.DE') ||
+    rawSymbol.includes('.PA') ||
+    rawSymbol.includes('.AS') ||
+    ['SAN', 'BBVA', 'IBE', 'ITX', 'REP', 'TEF', 'CABK', 'FER', 'SAP', 'ASML'].includes(cleanSym);
+
+  // 1. Prioritize exact pre-calibrated STOCKS_DATA if available
+  const richStock = STOCKS_DATA[cleanSym];
   const catalogMatch = POPULAR_STOCKS_CATALOG.find(c => c.symbol.split('.')[0] === cleanSym);
-  
+
+  if (richStock) {
+    const finalPrice = params.price && Number(params.price) > 0 ? Number(params.price) : richStock.price;
+    const priceRatio = finalPrice / richStock.price;
+    return {
+      ...richStock,
+      name: params.name || richStock.name,
+      price: finalPrice,
+      targets: {
+        ...richStock.targets,
+        targetPrice: Number((richStock.targets.targetPrice * priceRatio).toFixed(2)),
+        stopLoss: Number((richStock.targets.stopLoss * priceRatio).toFixed(2)),
+        entryZoneMin: Number((richStock.targets.entryZoneMin * priceRatio).toFixed(2)),
+        entryZoneMax: Number((richStock.targets.entryZoneMax * priceRatio).toFixed(2)),
+      },
+      probabilities: {
+        ...richStock.probabilities,
+      },
+    };
+  }
+
+  const symbol = catalogMatch?.symbol || (isEurope && !rawSymbol.includes('.') ? `${cleanSym}.MC` : rawSymbol);
+  const seed = hashTicker(cleanSym);
   const name = params.name || catalogMatch?.name || `${cleanSym} Corporación`;
   const market = isEurope ? 'Europe' : 'US';
-  const exchange = params.exchange || catalogMatch?.exchange || (isEurope ? 'BME (IBEX 35)' : 'NASDAQ');
+  const exchange = params.exchange || catalogMatch?.exchange || (isEurope ? 'BME (IBEX 35)' : 'NASDAQ / NYSE');
   const currency = params.currency || catalogMatch?.currency || (isEurope ? '€' : '$');
-  const price = Number(params.price) || catalogMatch?.price || (isEurope ? 24.50 : 150.00);
-  const changePercent = Number(params.changePercent != null ? params.changePercent : 1.25);
+  const price = Number(params.price) || catalogMatch?.price || Number((15 + (seed % 185) + ((seed % 99) / 100)).toFixed(2));
+  const changePercent = Number(
+    params.changePercent != null
+      ? params.changePercent
+      : catalogMatch?.changePercent != null
+      ? catalogMatch.changePercent
+      : Number((((seed % 460) - 180) / 100).toFixed(2))
+  );
   const change = Number(((price * changePercent) / 100).toFixed(2));
-  const sector = params.sector || catalogMatch?.sector || (isEurope ? 'Empresa Europea' : 'Tecnología / Renta Variable');
+  const sector = params.sector || catalogMatch?.sector || (isEurope ? 'Empresa Europea' : 'Renta Variable EE.UU.');
 
-  const atr = Number((price * 0.024).toFixed(2));
-  const targetPrice = params.targetPrice ? Number(params.targetPrice) : Number((price * 1.19).toFixed(2));
-  const stopLoss = params.stopLoss ? Number(params.stopLoss) : Number((price * 0.91).toFixed(2));
+  const per = params.per ? Number(params.per) : (catalogMatch?.per || Number((11 + (seed % 29)).toFixed(1)));
+  const evEbitda = catalogMatch?.evEbitda || Number((per * (0.58 + ((seed % 18) / 100))).toFixed(1));
+  const dividendYield = params.dividendYield || catalogMatch?.dividendYield || (isEurope ? `${(2.1 + (seed % 45) / 10).toFixed(2)}%` : `${((seed % 22) / 10).toFixed(2)}%`);
 
-  const per = params.per ? Number(params.per) : (catalogMatch?.per || (isEurope ? 12.5 : 26.0));
-  const dividendYield = params.dividendYield || catalogMatch?.dividendYield || (isEurope ? '4.50%' : '1.20%');
+  const rsi14 = catalogMatch?.rsi14 || Number((41 + (seed % 31) + ((seed % 9) / 10)).toFixed(1));
+  const isMacdBull = catalogMatch ? catalogMatch.macd.toLowerCase().includes('alcista') : (rsi14 >= 52);
+  const isMacdBear = catalogMatch ? catalogMatch.macd.toLowerCase().includes('bajista') : (rsi14 < 40);
+  const macdVal = Number((price * 0.004 * (isMacdBull ? 1 : isMacdBear ? -1 : 0.15)).toFixed(2));
+  const macdStr = catalogMatch?.macd || (isMacdBull ? `Alcista (+${Math.abs(macdVal)})` : isMacdBear ? `Bajista (-${Math.abs(macdVal)})` : `Neutral (${macdVal >= 0 ? '+' : ''}${macdVal})`);
+
+  const revGrowthNum = catalogMatch?.revGrowth ? parseFloat(catalogMatch.revGrowth) : Number((4 + (seed % 24)).toFixed(1));
+  const revGrowthStr = catalogMatch?.revGrowth || `${revGrowthNum >= 0 ? '+' : ''}${revGrowthNum}%`;
+  const opMarginStr = catalogMatch?.opMargin || `${(12 + (seed % 24)).toFixed(1)}%`;
+  const roicStr = catalogMatch?.roic || `${(9 + (seed % 20)).toFixed(1)}%`;
+  const debtEbitda = catalogMatch?.debtEbitda || `${(0.4 + ((seed % 28) / 10)).toFixed(1)}x`;
+  const beta = catalogMatch?.beta || Number((0.85 + ((seed % 65) / 100)).toFixed(2));
+
+  const upsidePct3M = Math.max(8, Math.min(28, Number((10 + (revGrowthNum * 0.35) + (rsi14 >= 52 && rsi14 <= 66 ? 4 : 0)).toFixed(1))));
+  const atr = Number((price * (0.018 + (beta * 0.008))).toFixed(2));
+  const targetPrice = params.targetPrice ? Number(params.targetPrice) : Number((price * (1 + upsidePct3M / 100)).toFixed(2));
+  const stopLoss = params.stopLoss ? Number(params.stopLoss) : Number((price * (1 - Math.max(0.055, Math.min(0.11, 0.05 * beta)))).toFixed(2));
+
+  const sma20 = Number((price * (isMacdBull ? 0.978 : 1.012)).toFixed(2));
+  const sma50 = Number((price * (isMacdBull ? 0.942 : 1.028)).toFixed(2));
+  const momentumLabel = catalogMatch?.momentum || (rsi14 >= 60 ? 'Alto' : rsi14 >= 52 ? 'Medio-Alto' : rsi14 >= 44 ? 'Medio' : 'Bajo');
 
   return {
     symbol,
@@ -842,111 +910,92 @@ export function createCustomStock(params) {
     price,
     change,
     changePercent,
-    high52w: Number((price * 1.28).toFixed(2)),
-    low52w: Number((price * 0.76).toFixed(2)),
-    marketCap: params.marketCap || (isEurope ? '35.4B €' : '85.0B $'),
-    volume: params.volume || '6.8M',
-    avgVolume: params.avgVolume || '7.2M',
-    ansamaScore: params.ansamaScore || 79,
+    high52w: Number((price * 1.26).toFixed(2)),
+    low52w: Number((price * 0.74).toFixed(2)),
+    marketCap: params.marketCap || (isEurope ? `${18 + (seed % 90)}.4B €` : `${42 + (seed % 260)}.0B $`),
+    volume: params.volume || `${(3.2 + (seed % 14)).toFixed(1)}M`,
+    avgVolume: params.avgVolume || `${(3.8 + (seed % 14)).toFixed(1)}M`,
+    ansamaScore: params.ansamaScore || 78,
     bias: params.bias || 'Sesgo Alcista',
     biasColor: params.biasColor || 'emerald',
     scores: {
-      technical: params.technicalScore || 82,
-      fundamental: params.fundamentalScore || 80,
-      sentiment: params.sentimentScore || 76,
-      valuation: params.valuationScore || 75,
-      trend: params.trendScore || 84,
-      risk: params.riskScore || 78,
+      technical: 78,
+      fundamental: 78,
+      sentiment: 75,
+      valuation: 74,
+      trend: 78,
+      risk: 76,
     },
     probabilities: {
-      outperform3M: 72,
-      positiveReturn: 78,
-      downsideRisk: 8.5,
-      targetReturnPotential: Number((((targetPrice - price) / price) * 100).toFixed(1)),
+      outperform3M: 66,
+      positiveReturn: 74,
+      downsideRisk: 10.5,
+      targetReturnPotential: upsidePct3M,
       potentialLoss: Number((((stopLoss - price) / price) * 100).toFixed(1)),
       confidence: 'Alta (Cálculo Cuantitativo ANSAMA)',
     },
     targets: {
-      entryZoneMin: Number((price * 0.97).toFixed(2)),
-      entryZoneMax: Number((price * 1.01).toFixed(2)),
+      entryZoneMin: Number((price * 0.975).toFixed(2)),
+      entryZoneMax: Number((price * 1.008).toFixed(2)),
       targetPrice,
       stopLoss,
       supports: [
-        Number((price * 0.97).toFixed(2)),
-        Number((price * 0.92).toFixed(2)),
-        Number((price * 0.86).toFixed(2)),
+        Number((price * 0.968).toFixed(2)),
+        Number((price * 0.922).toFixed(2)),
+        Number((price * 0.865).toFixed(2)),
       ],
       resistances: [
-        Number((price * 1.06).toFixed(2)),
-        Number((price * 1.13).toFixed(2)),
+        Number((price * 1.055).toFixed(2)),
+        Number((price * 1.125).toFixed(2)),
         Number(targetPrice.toFixed(2)),
       ],
     },
     technicalMetrics: {
-      rsi14: 59.2,
-      macd: 'Alcista (+0.64)',
-      macdSignal: 'Consolidación en soporte',
-      sma20: Number((price * 0.98).toFixed(2)),
-      sma50: Number((price * 0.94).toFixed(2)),
-      sma100: Number((price * 0.89).toFixed(2)),
-      sma200: Number((price * 0.84).toFixed(2)),
-      bollingerUpper: Number((price * 1.05).toFixed(2)),
-      bollingerLower: Number((price * 0.94).toFixed(2)),
+      rsi14,
+      macd: macdStr,
+      macdSignal: isMacdBull ? 'Impulso alcista validado' : isMacdBear ? 'Cruce bajista activo' : 'Consolidación en rango',
+      sma20,
+      sma50,
+      sma100: Number((price * 0.90).toFixed(2)),
+      sma200: Number((price * 0.85).toFixed(2)),
+      bollingerUpper: Number((price * 1.048).toFixed(2)),
+      bollingerLower: Number((price * 0.945).toFixed(2)),
       atr14: atr,
-      momentum: '+4.8% (10d)',
-      trendSummary: `Estructura alcista constructiva con soporte dinámico en ${Number((price * 0.97).toFixed(2))} ${currency}.`,
+      momentum: momentumLabel,
+      momentumDetail: `${changePercent >= 0 ? '+' : ''}${(changePercent * 3.1).toFixed(1)}% (10d)`,
+      trendSummary: `${isMacdBull ? 'Estructura constructiva con apoyo dinámico' : 'Fase de consolidación técnica'} en torno a ${sma20} ${currency}.`,
     },
     fundamentalMetrics: {
       per,
-      forwardPer: Number((per * 0.88).toFixed(1)),
-      peg: 1.25,
-      pb: 2.1,
-      evEbitda: Number((per * 0.65).toFixed(1)),
-      eps: Number((price / per).toFixed(2)),
-      revenueGrowthYoY: '+11.8%',
-      operatingMargin: '19.4%',
-      netMargin: '14.2%',
-      debtEbitda: '1.4x (Controlada)',
-      fcf: isEurope ? '4.2B €' : '7.5B $',
-      roe: '17.8%',
-      roic: '14.2%',
+      forwardPer: Number((per * 0.87).toFixed(1)),
+      peg: Number((per / Math.max(8, Math.abs(revGrowthNum) + 4)).toFixed(2)),
+      pb: Number((1.4 + (seed % 42) / 10).toFixed(1)),
+      evEbitda,
+      eps: Number((price / Math.max(1, per)).toFixed(2)),
+      revenueGrowthYoY: revGrowthStr,
+      operatingMargin: opMarginStr,
+      netMargin: `${(parseFloat(opMarginStr) * 0.72).toFixed(1)}%`,
+      debtEbitda,
+      fcf: isEurope ? `${(2.1 + (seed % 8)).toFixed(1)}B €` : `${(3.8 + (seed % 25)).toFixed(1)}B $`,
+      roe: `${(parseFloat(roicStr) * 1.24).toFixed(1)}%`,
+      roic: roicStr,
       dividendYield,
+      beta,
     },
-    agentsDeliberation: {
-      technicalAgent: {
-        score: 82,
-        opinion: `Estructura técnica positiva para ${symbol} con medias 20 y 50 alineadas al alza. Zona de entrada óptima entre ${Number((price * 0.97).toFixed(2))} y ${Number((price * 1.01).toFixed(2))} ${currency}.`,
-      },
-      fundamentalAgent: {
-        score: 80,
-        opinion: `Solvencia financiera contrastada con PER de ${per}x y dividendo del ${dividendYield}. Balance saneado con flujo de caja recurrente.`,
-      },
-      sentimentAgent: {
-        score: 76,
-        opinion: `Sentimiento de mercado favorable con revisiones de analistas orientadas hacia el objetivo de ${targetPrice} ${currency}.`,
-      },
-      riskAgent: {
-        score: 78,
-        opinion: `Perfil de volatilidad acotado con stop de protección situado en ${stopLoss} ${currency}. Relación riesgo/beneficio favorable.`,
-      },
-      bullThesis: {
-        agent: 'Agente Alcista',
-        summary: `Fuerte visibilidad de ingresos, márgenes protegidos frente a inflación y catalizadores sectoriales positivos.`,
-        points: ['Valoración atractiva con potencial alcista', 'Soportes técnicos validados', 'Retorno sobre el capital sólido'],
-      },
-      bearThesis: {
-        agent: 'Agente Bajista',
-        summary: `Posible consolidación lateral a corto plazo si los índices de referencia corrigen.`,
-        points: ['Resistencia inmediata en zona de máximos', 'Riesgo macroeconómico de mercado'],
-      },
-      coordinator: {
-        recommendation: 'ACUMULAR / COMPRA EN ZONAS DE SOPORTE',
-        summary: `Conclusión ponderada: excelente ecuación rentabilidad/riesgo con objetivo en ${targetPrice} ${currency} y stop en ${stopLoss} ${currency}.`,
-      },
+    analystConsensus: {
+      strongBuy: isMacdBull ? 12 : 5,
+      buy: 9,
+      hold: isMacdBear ? 11 : 6,
+      sell: isMacdBear ? 4 : 1,
+      consensusPercentBullish: isMacdBull ? 76 : isMacdBear ? 42 : 64,
     },
+    recentNews: [
+      { id: 1, headline: `${name} mantiene foco en expansión operativa y generación de caja`, source: 'Expansión / Financial Times', date: 'Hoy', impact: isMacdBull ? 'Positivo' : 'Neutral' }
+    ],
     news: [
-      { id: 1, title: `${name} publica avances estratégicos con incremento de ingresos y margen operativo`, source: 'Expansión / Financial Times', time: 'Hoy', sentiment: 'positive', impact: 'Alto' }
+      { id: 1, title: `${name} publica avances estratégicos con seguimiento analítico de mercado`, source: 'Expansión / Financial Times', time: 'Hoy', sentiment: isMacdBull ? 'positive' : 'neutral', impact: 'Alto' }
     ]
   };
 }
+
 

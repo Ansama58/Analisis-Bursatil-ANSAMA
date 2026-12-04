@@ -87,7 +87,7 @@ class MarketDataService {
     }
 
     // Baseline mock/preset data for this ticker (prioritize exact stock, catalog or dynamic custom generator)
-    const baseStock = BASE_STOCKS[cleanSymbol] || POPULAR_STOCKS_CATALOG[cleanSymbol] || createCustomStock({ symbol: cleanSymbol });
+    const baseStock = BASE_STOCKS[cleanSymbol] || createCustomStock({ symbol: symbol });
 
     // If in demo mode and no keys configured, return baseline with simulated real-time variance
     if (config.connectionMode === 'demo' && !config.twelveDataKey && !config.finnhubKey) {

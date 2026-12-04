@@ -8,9 +8,12 @@ import {
   TrendingDown, 
   Filter,
   Sparkles,
-  ChevronRight
+  ChevronRight,
+  Printer,
+  HelpCircle
 } from 'lucide-react';
 import { useMarket } from '../../context/MarketContext';
+import { ColHint } from '../../context/GlossaryContext';
 
 export default function WatchlistScreen({ setCurrentScreen, onOpenAddStock }) {
   const { 
@@ -56,7 +59,7 @@ export default function WatchlistScreen({ setCurrentScreen, onOpenAddStock }) {
           </p>
         </div>
 
-        <div className="flex flex-wrap items-center gap-3">
+        <div className="no-print flex flex-wrap items-center gap-3">
           {/* Market filter */}
           <div className="flex items-center bg-slate-900 border border-slate-800 p-0.5 rounded-lg text-xs">
             <button
@@ -101,8 +104,17 @@ export default function WatchlistScreen({ setCurrentScreen, onOpenAddStock }) {
             </select>
           </div>
 
-          {/* Action Buttons: Add Stock & Clear/Restore */}
+          {/* Action Buttons: Add Stock, Print PDF & Clear/Restore */}
           <div className="flex items-center gap-2">
+            <button
+              onClick={() => window.print()}
+              className="px-2.5 py-1.5 bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 rounded-lg text-xs font-mono flex items-center gap-1.5 transition-all"
+              title="Imprimir o guardar lista de seguimiento en PDF"
+            >
+              <Printer className="w-3.5 h-3.5 text-cyan-400" />
+              <span className="hidden sm:inline">PDF</span>
+            </button>
+
             <button
               onClick={onOpenAddStock}
               className="px-3 py-1.5 bg-blue-600 hover:bg-blue-500 text-white rounded-lg text-xs font-mono font-bold shadow-md shadow-blue-900/40 flex items-center gap-1.5 transition-all"
@@ -114,12 +126,12 @@ export default function WatchlistScreen({ setCurrentScreen, onOpenAddStock }) {
             {stockList.length > 0 ? (
               <button
                 onClick={() => {
-                  if (window.confirm('¿Deseas vaciar la lista de seguimiento para empezar de cero con tus propias empresas?')) {
+                  if (window.confirm('¿Deseas vaciar toda la lista de seguimiento y el historial para empezar de cero con tus propias empresas?')) {
                     clearAllStocks();
                   }
                 }}
                 className="px-2.5 py-1.5 bg-slate-900 hover:bg-rose-950/40 text-slate-400 hover:text-rose-400 border border-slate-800 hover:border-rose-800/60 rounded-lg text-xs font-mono flex items-center gap-1 transition-all"
-                title="Vaciar toda la lista"
+                title="Vaciar toda la lista e historial"
               >
                 <Trash2 className="w-3.5 h-3.5" />
                 <span className="hidden sm:inline">Vaciar</span>
@@ -136,22 +148,28 @@ export default function WatchlistScreen({ setCurrentScreen, onOpenAddStock }) {
         </div>
       </div>
 
+      {/* Right-Click Hint Banner */}
+      <div className="no-print flex items-center justify-end text-[10px] font-mono text-slate-400 gap-1.5 -mt-3">
+        <HelpCircle className="w-3 h-3 text-cyan-400" />
+        <span>Consejo: sitúa el cursor sobre cualquier columna y pulsa el botón derecho del ratón para ver qué significa.</span>
+      </div>
+
       {/* Watchlist High Density Financial Table */}
       <div className="terminal-card overflow-hidden">
         <div className="overflow-x-auto">
           <table className="w-full text-left text-xs font-mono">
             <thead className="bg-[#070b18] text-slate-400 border-b border-slate-800 uppercase text-[10px] tracking-wider select-none">
               <tr>
-                <th className="py-3 px-4">Empresa / Ticker</th>
-                <th className="py-3 px-4 text-right">Cotización</th>
-                <th className="py-3 px-4 text-right">Variación</th>
-                <th className="py-3 px-4 text-center">Técnico</th>
-                <th className="py-3 px-4 text-center">Fundamental</th>
-                <th className="py-3 px-4 text-center">Score ANSAMA</th>
-                <th className="py-3 px-4 text-right">Precio Obj.</th>
-                <th className="py-3 px-4 text-right">Potencial</th>
-                <th className="py-3 px-4 text-center">Sesgo IA</th>
-                <th className="py-3 px-4 text-right">Acción</th>
+                <th className="py-3 px-4"><ColHint k="ticker_empresa">Empresa / Ticker</ColHint></th>
+                <th className="py-3 px-4 text-right"><ColHint k="cotizacion">Cotización</ColHint></th>
+                <th className="py-3 px-4 text-right"><ColHint k="variacion">Variación</ColHint></th>
+                <th className="py-3 px-4 text-center"><ColHint k="tecnico_score">Técnico</ColHint></th>
+                <th className="py-3 px-4 text-center"><ColHint k="fundamental_score">Fundamental</ColHint></th>
+                <th className="py-3 px-4 text-center"><ColHint k="score_ansama">Score ANSAMA</ColHint></th>
+                <th className="py-3 px-4 text-right"><ColHint k="precio_objetivo">Precio Obj.</ColHint></th>
+                <th className="py-3 px-4 text-right"><ColHint k="potencial">Potencial</ColHint></th>
+                <th className="py-3 px-4 text-center"><ColHint k="sesgo_ia">Sesgo IA</ColHint></th>
+                <th className="no-print py-3 px-4 text-right"><ColHint k="accion">Acción</ColHint></th>
               </tr>
             </thead>
             <tbody className="divide-y divide-slate-800/80 bg-[#0a0f22]">
@@ -225,7 +243,7 @@ export default function WatchlistScreen({ setCurrentScreen, onOpenAddStock }) {
                     </span>
                   </td>
 
-                  <td className="py-3.5 px-4 text-right" onClick={(e) => e.stopPropagation()}>
+                  <td className="no-print py-3.5 px-4 text-right" onClick={(e) => e.stopPropagation()}>
                     <div className="flex items-center justify-end gap-1.5">
                       <button
                         onClick={() => {
